@@ -1,0 +1,343 @@
+/**
+ * Pusat Pautan Bahan Pengajaran — Cloudy Wonderland (Pixel Playground)
+ *
+ * Cara guna:
+ * Tampal pautan biasa (YouTube, Google Slides, Google Drive PDF, Google Docs, Canva, Wordwall, Quizizz)
+ * pada medan `url` di bawah. Aplikasi akan menukar pautan ke mod embed secara automatik
+ * dan memaparkannya terus di dalam modal tanpa membuka tab browser baharu.
+ */
+
+export const RESOURCES = {
+  // Babak 01 & 02
+  dskp_standard: {
+    title: "Standard Kandungan & Pembelajaran",
+    category: "Pengenalan Kit",
+    type: "slides",
+    url: "",
+    summary:
+      "Standard Kandungan & Standard Pembelajaran Fotografi Digital (Tingkatan 4): Keperluan fotografi dalam reka bentuk grafik, fitur dan fungsi kamera digital, asas resolusi, serta format imej.",
+  },
+  panduan_pengguna: {
+    title: "Royal Guidebook — Panduan Pengguna",
+    category: "Panduan",
+    type: "doc",
+    url: "",
+    summary:
+      "Panduan navigasi Cloudy Wonderland untuk guru dan murid: tatal (scroll) atau klik 'Auto-Masuk' untuk melihat animasi dunia, gunakan Royal Sidebar untuk melompat dunia, dan gunakan Bar RPH 1 untuk alur pengajaran 60 minit.",
+  },
+
+  // Babak 03: Castle of Five Pillars (Objektif Pembelajaran)
+  obj_1: {
+    title: "Menara 1: Menyenaraikan Keperluan Fotografi",
+    category: "Objektif Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Murid dapat menyenaraikan tujuh keperluan utama fotografi dalam penghasilan karya reka bentuk grafik digital.",
+  },
+  obj_2: {
+    title: "Menara 2: Menjelaskan Keperluan Fotografi",
+    category: "Objektif Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Murid dapat menjelaskan peranan fotografi dalam menyampaikan mesej, menarik perhatian audiens, dan mengukuhkan identiti visual.",
+  },
+  obj_3: {
+    title: "Menara 3: Menerangkan Fitur Kamera",
+    category: "Objektif Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Murid dapat mengenal pasti dan menerangkan sembilan fitur serta fungsi utama pada kamera digital.",
+  },
+  obj_4: {
+    title: "Menara 4: Menetapkan Asas Resolusi",
+    category: "Objektif Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Murid dapat memilih dan menetapkan asas resolusi imej (piksel, DPI/PPI) yang bersesuaian mengikut tujuan paparan skrin atau cetakan.",
+  },
+  obj_5: {
+    title: "Menara 5: Menetapkan Format Imej",
+    category: "Objektif Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Murid dapat membezakan dan menetapkan format fail imej yang tepat antara RAW, JPEG, TIFF, dan BMP mengikut situasi.",
+  },
+
+  // Babak 04: Royal Projection Hall (Pengenalan Dunia Fotografi)
+  proj_pengenalan: {
+    title: "Skrin 1: Pengenalan Fotografi Digital & Set Induksi",
+    category: "Slaid Pengenalan",
+    type: "slides",
+    url: "",
+    summary:
+      "Set Induksi (Engage — 10 minit): Bandingkan dua poster/gambar — satu menggunakan fotografi dan satu tanpa fotografi. Murid berbincang dalam kumpulan untuk mengenal pasti perbezaannya.",
+  },
+  proj_keperluan: {
+    title: "Skrin 2: Keperluan Fotografi",
+    category: "Slaid Pengenalan",
+    type: "slides",
+    url: "",
+    summary:
+      "Slaid pengenalan mengenai kepentingan dan aplikasi fotografi dalam reka bentuk grafik moden.",
+  },
+  proj_fitur: {
+    title: "Skrin 3: Fitur dan Fungsi Kamera",
+    category: "Slaid Pengenalan",
+    type: "slides",
+    url: "",
+    summary:
+      "Gambaran keseluruhan 9 fitur kamera digital sebelum sesi demonstrasi video dan aktiviti padanan.",
+  },
+  proj_resolusi: {
+    title: "Skrin 4: Resolusi Imej",
+    category: "Slaid Pengenalan",
+    type: "slides",
+    url: "",
+    summary:
+      "Pengenalan konsep resolusi imej, kejelasan piksel, dan perbezaan resolusi web berbanding cetakan.",
+  },
+  proj_format: {
+    title: "Skrin 5: Format Imej",
+    category: "Slaid Pengenalan",
+    type: "slides",
+    url: "",
+    summary:
+      "Pengenalan empat format imej utama dalam grafik digital: RAW, JPEG, TIFF, dan BMP.",
+  },
+
+  // Babak 05: Royal Knowledge Library (Nota & Buku Teks)
+  nota_keperluan: {
+    title: "Rak 1: Tujuh Keperluan Fotografi",
+    category: "Nota Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Nota lengkap 7 keperluan fotografi dalam reka bentuk grafik sebagai rujukan murid semasa dan selepas aktiviti Kotak Beracun.",
+  },
+  nota_fitur: {
+    title: "Rak 2: Sembilan Fitur Kamera",
+    category: "Nota Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Nota bergambar 9 fitur dan fungsi kamera digital untuk ulang kaji dan panduan aktiviti padanan.",
+  },
+  nota_resolusi: {
+    title: "Rak 3: Empat Asas Resolusi",
+    category: "Nota Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Nota 4 asas resolusi imej meliputi dimensi piksel, DPI/PPI, ketajaman, dan saiz fail.",
+  },
+  nota_format: {
+    title: "Rak 4: Empat Format Imej",
+    category: "Nota Pembelajaran",
+    type: "note",
+    url: "",
+    summary:
+      "Jadual perbandingan ciri, kelebihan, dan kegunaan terbaik bagi format RAW, JPEG, TIFF, dan BMP.",
+  },
+  buku_teks_pdf: {
+    title: "Buku Teks Digital — Fotografi Digital",
+    category: "Buku Teks",
+    type: "pdf",
+    url: "",
+    summary:
+      "Paparan terus Buku Teks Digital (PDF / Google Drive) tanpa meninggalkan babak semasa.",
+  },
+
+  // Babak 06: Royal Workshop (Aktiviti Interaktif)
+  aktiviti_kotak_beracun: {
+    title: "Stesen 1: Aktiviti Kotak Beracun",
+    category: "Aktiviti Interaktif · Langkah 1 RPH",
+    type: "activity",
+    url: "",
+    summary:
+      "Langkah 1 (Explore — 10 minit): Murid mengedarkan squishy mengikut muzik. Murid yang memegangnya apabila muzik berhenti menyatakan keperluan fotografi dalam reka bentuk grafik. (Modul interaktif penuh akan dibina pada fasa seterusnya.)",
+  },
+  aktiviti_padanan: {
+    title: "Stesen 2: Padanan Fitur Kamera",
+    category: "Aktiviti Interaktif · Langkah 2 RPH",
+    type: "activity",
+    url: "",
+    summary:
+      "Langkah 2 (Explain — 20 minit): Selepas video demonstrasi AI, murid berpasangan memadankan 9 nama fitur dengan fungsi kamera digital yang betul.",
+  },
+  aktiviti_masalah: {
+    title: "Stesen 3: Penyelesaian Masalah Fotografi",
+    category: "Aktiviti Interaktif · Langkah 3 RPH",
+    type: "activity",
+    url: "",
+    summary:
+      "Langkah 3 (Elaborate — 15 minit): Murid berbincang dalam kumpulan menyelesaikan kad situasi dengan memilih asas resolusi dan format imej yang paling sesuai.",
+  },
+
+  // Babak 07: Royal Cinema Garden (Video & Bahan Pengajaran)
+  vid_keperluan: {
+    title: "Skrin 1: Video Keperluan Fotografi",
+    category: "Video Pengajaran",
+    type: "video",
+    url: "",
+    summary: "Tayangan video ringkas mengenai kepentingan fotografi dalam komunikasi visual.",
+  },
+  vid_kamera_ai: {
+    title: "Skrin 2: Demonstrasi Kamera Digital (Video AI 9 Fitur)",
+    category: "Video Pengajaran · Langkah 2 RPH",
+    type: "video",
+    url: "",
+    summary:
+      "Video demonstrasi AI yang menerangkan 9 fitur dan fungsi kamera digital sebelum aktiviti padanan berpasangan.",
+  },
+  vid_resolusi: {
+    title: "Skrin 3: Penerangan Resolusi",
+    category: "Video Pengajaran",
+    type: "video",
+    url: "",
+    summary: "Video penerangan asas resolusi imej dan kesannya terhadap kualiti paparan serta cetakan.",
+  },
+  vid_format: {
+    title: "Skrin 4: Penerangan Format Imej",
+    category: "Video Pengajaran",
+    type: "video",
+    url: "",
+    summary: "Video penerangan perbezaan format fail imej RAW, JPEG, TIFF, dan BMP.",
+  },
+  vid_rumusan: {
+    title: "Skrin 5: Video Rumusan Keseluruhan",
+    category: "Video Pengajaran",
+    type: "video",
+    url: "",
+    summary: "Video rumusan keseluruhan topik Fotografi Digital Tingkatan 4.",
+  },
+
+  // Babak 08: Royal Challenge Arena (Kuiz & Exit Ticket)
+  kuiz_keperluan: {
+    title: "Podium 1: Kuiz Keperluan Fotografi",
+    category: "Uji Kefahaman",
+    type: "quiz",
+    url: "",
+    summary: "Soalan uji kefahaman berkaitan tujuh keperluan fotografi dalam reka bentuk grafik.",
+  },
+  kuiz_penerangan: {
+    title: "Podium 2: Penerangan Keperluan",
+    category: "Uji Kefahaman",
+    type: "quiz",
+    url: "",
+    summary: "Cabaran menerangkan situasi sebenar penggunaan fotografi dalam media visual.",
+  },
+  kuiz_fitur: {
+    title: "Podium 3: Kuiz Fitur Kamera",
+    category: "Uji Kefahaman",
+    type: "quiz",
+    url: "",
+    summary: "Kuiz mengenal pasti 9 fitur dan fungsi utama kamera digital.",
+  },
+  kuiz_resolusi: {
+    title: "Podium 4: Kuiz Resolusi",
+    category: "Uji Kefahaman",
+    type: "quiz",
+    url: "",
+    summary: "Kuiz menguji pemilihan asas resolusi bagi kegunaan skrin dan percetakan.",
+  },
+  kuiz_format: {
+    title: "Podium 5: Kuiz Format Imej",
+    category: "Uji Kefahaman",
+    type: "quiz",
+    url: "",
+    summary: "Kuiz perbandingan format fail imej RAW, JPEG, TIFF, dan BMP.",
+  },
+  exit_ticket: {
+    title: "Penutup RPH: Exit Ticket Refleksi Murid",
+    category: "Penutup · Evaluate (5 Minit)",
+    type: "activity",
+    url: "",
+    summary:
+      "Penutup (Evaluate — 5 minit): Murid menulis tahap kefahaman serta persoalan yang masih belum difahami pada kertas kecil (Exit Ticket) dan memasukkannya ke dalam kotak khas.",
+  },
+
+  // Babak 09: Royal Discovery Laboratory (Explorer)
+  lab_camera: {
+    title: "Stesen 1: Camera Explorer (9 Bahagian Kamera)",
+    category: "Eksplorasi & Praktikal",
+    type: "explorer",
+    url: "",
+    summary:
+      "Eksplorasi interaktif 9 bahagian dan fitur kamera digital. (Panel simulasi penuh akan ditambah pada fasa ciri lanjutan.)",
+  },
+  lab_resolution: {
+    title: "Stesen 2: Resolution Explorer",
+    category: "Eksplorasi & Praktikal · Langkah 3 RPH",
+    type: "explorer",
+    url: "",
+    summary:
+      "Perbandingan visual resolusi rendah vs tinggi (piksel & DPI) untuk membantu murid menyelesaikan kad situasi.",
+  },
+  lab_format: {
+    title: "Stesen 3: Image Format Explorer (RAW, JPEG, TIFF, BMP)",
+    category: "Eksplorasi & Praktikal · Langkah 3 RPH",
+    type: "explorer",
+    url: "",
+    summary:
+      "Perbandingan kualiti, mampatan, dan saiz fail antara format imej RAW, JPEG, TIFF, dan BMP.",
+  },
+  lab_keperluan: {
+    title: "Galeri Rujukan: Keperluan Fotografi",
+    category: "Eksplorasi & Praktikal",
+    type: "note",
+    url: "",
+    summary:
+      "Sudut rujukan visual contoh fotografi grafik sebagai pelengkap meja Stesen 1 di Makmal Diraja.",
+  },
+};
+
+/**
+ * Tukar URL biasa (YouTube, Google Slides, Google Drive, Google Docs, Canva)
+ * kepada URL embed yang selamat dipaparkan di dalam <iframe> tanpa buka tab baru.
+ */
+export function toEmbedUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const url = rawUrl.trim();
+  if (!url) return "";
+
+  try {
+    // YouTube watch / youtu.be / shorts
+    const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+    if (ytWatch) {
+      return `https://www.youtube.com/embed/${ytWatch[1]}?rel=0`;
+    }
+
+    // Google Slides
+    const gSlides = url.match(/docs\.google\.com\/presentation\/d\/([A-Za-z0-9_-]+)/);
+    if (gSlides) {
+      return `https://docs.google.com/presentation/d/${gSlides[1]}/embed?start=false&loop=false&delayms=3000`;
+    }
+
+    // Google Docs
+    const gDocs = url.match(/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]+)/);
+    if (gDocs) {
+      return `https://docs.google.com/document/d/${gDocs[1]}/preview`;
+    }
+
+    // Google Drive file / PDF
+    const gDrive = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+    if (gDrive) {
+      return `https://drive.google.com/file/d/${gDrive[1]}/preview`;
+    }
+
+    // Canva design
+    if (url.includes("canva.com/design/")) {
+      const base = url.replace(/\/edit(\?.*)?$/, "/view");
+      return base.includes("?") ? `${base}&embed` : `${base}?embed`;
+    }
+
+    return url;
+  } catch {
+    return url;
+  }
+}

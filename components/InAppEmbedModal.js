@@ -1,0 +1,153 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { RESOURCES, toEmbedUrl } from "../data/resources";
+import { MAIN_WORLDS } from "../data/scenes";
+
+export default function InAppEmbedModal({
+  resourceKey,
+  showJourneyMap = false,
+  activeSceneId,
+  onClose,
+  onSelectScene,
+}) {
+  const frameWrapRef = useRef(null);
+  const open = Boolean(resourceKey) || showJourneyMap;
+  const resource = resourceKey ? RESOURCES[resourceKey] : null;
+  const embedUrl = resource ? toEmbedUrl(resource.url) : "";
+  const isLocalVideo = Boolean(embedUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedUrl));
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  const handleFullscreen = () => {
+    const el = frameWrapRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      el.requestFullscreen?.();
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="royal-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose?.();
+          }}
+        >
+          <motion.div
+            className="royal-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={showJourneyMap ? "Peta Perjalanan 9 Dunia" : resource?.title || "Paparan Bahan"}
+            initial={{ opacity: 0, scale: 0.94, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <header className="royal-modal__head">
+              <div>
+                <span className="royal-modal__cat">
+                  {showJourneyMap ? "Peta Dunia · Cloudy Wonderland" : resource?.category || "Bahan Pengajaran"}
+                </span>
+                <h2 className="royal-modal__title">
+                  {showJourneyMap ? "Journey Map — 9 Dunia Fotografi Digital" : resource?.title || resourceKey}
+                </h2>
+              </div>
+              <div className="royal-modal__controls">
+                {!showJourneyMap && embedUrl && (
+                  <button type="button" className="hud-pill" onClick={handleFullscreen}>
+                    Skrin Penuh
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="royal-modal__close"
+                  onClick={onClose}
+                  aria-label="Tutup paparan"
+                >
+                  ✕
+                </button>
+              </div>
+            </header>
+
+            {showJourneyMap ? (
+              <div className="journey-grid">
+                {MAIN_WORLDS.map((w) => {
+                  const active = w.id === activeSceneId;
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      className={`journey-card${active ? " journey-card--active" : ""}`}
+                      onClick={() => {
+                        onSelectScene?.(w.id);
+                        onClose?.();
+                      }}
+                    >
+                      <span className="journey-card__num">{w.number}</span>
+                      <strong>{w.title}</strong>
+                      <span>{w.subtitle}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div ref={frameWrapRef} className="royal-modal__body">
+                {embedUrl ? (
+                  isLocalVideo ? (
+                    <video className="royal-modal__media" src={embedUrl} controls autoPlay />
+                  ) : (
+                    <iframe
+                      className="royal-modal__iframe"
+                      src={embedUrl}
+                      title={resource?.title || "Paparan Bahan"}
+                      allow="fullscreen; autoplay; clipboard-write; encrypted-media"
+                      allowFullScreen
+                    />
+                  )
+                ) : (
+                  <div className="royal-modal__placeholder">
+                    <div className="royal-modal__board-preview">
+                      <img
+                        src="/ui/board-front.png?v=2"
+                        alt=""
+                        aria-hidden="true"
+                        className="royal-modal__board-img"
+                        draggable={false}
+                      />
+                      <div className="royal-modal__board-copy">
+                        <span className="royal-modal__tag">Paparan Dalam App · Tanpa Tab Baharu</span>
+                        <h3>{resource?.title}</h3>
+                        {resource?.summary && <p>{resource.summary}</p>}
+                        <div className="royal-modal__hint">
+                          Pautan bahan belum dimasukkan. Tampal URL (YouTube, Google Slides, PDF Drive, Canva atau Kuiz) pada kekunci{" "}
+                          <code>{resourceKey}</code> dalam <code>data/resources.js</code>.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

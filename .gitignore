@@ -1,0 +1,32 @@
+# Dependencies & Next.js build
+node_modules/
+.next/
+out/
+
+# Netlify local state (WAJIB diabaikan)
+.netlify/
+
+# Environment files
+.env
+.env*.local
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw duplicate source folders (sudah disusun ke dalam public/scenes/ dan public/ui/)
+/kapal/
+/train/
+/train2/
+/library/
+/racun/
+/cinema/
+/kuiz/
+/MC/
+/MC2/
+/stesen/
+/button/
+/papanpenerangan/
+/side_bar_navigation/
+/New folder/
