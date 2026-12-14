@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { RESOURCES, toEmbedUrl } from "../data/resources";
 import { MAIN_WORLDS } from "../data/scenes";
+import { SLIDE_DECKS } from "../data/slideDecks";
+import RoyalSlideDeck from "./RoyalSlideDeck";
 
 export default function InAppEmbedModal({
   resourceKey,
@@ -16,6 +18,7 @@ export default function InAppEmbedModal({
   const frameWrapRef = useRef(null);
   const open = Boolean(resourceKey) || showJourneyMap;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
+  const slideDeck = resource?.deckKey ? SLIDE_DECKS[resource.deckKey] : null;
   const embedUrl = resource ? toEmbedUrl(resource.url) : "";
   const isLocalVideo = Boolean(embedUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedUrl));
 
@@ -71,7 +74,7 @@ export default function InAppEmbedModal({
                 </h2>
               </div>
               <div className="royal-modal__controls">
-                {!showJourneyMap && embedUrl && (
+                {!showJourneyMap && (embedUrl || slideDeck) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -110,7 +113,9 @@ export default function InAppEmbedModal({
               </div>
             ) : (
               <div ref={frameWrapRef} className="royal-modal__body">
-                {embedUrl ? (
+                {slideDeck ? (
+                  <RoyalSlideDeck deck={slideDeck} />
+                ) : embedUrl ? (
                   isLocalVideo ? (
                     <video className="royal-modal__media" src={embedUrl} controls autoPlay />
                   ) : (

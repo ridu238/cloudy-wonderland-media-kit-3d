@@ -8,22 +8,24 @@
  */
 
 export const RESOURCES = {
-  // Babak 01 & 02
+  // Babak 01 & 02 (Slaid Interaktif Dalam App — Tema Cloudy & Princess)
   dskp_standard: {
-    title: "Standard Kandungan & Pembelajaran",
-    category: "Pengenalan Kit",
-    type: "slides",
+    title: "Standard Kandungan & Pembelajaran (4.2 & 4.3)",
+    category: "Pengenalan Kit · Slaid Rasmi DSKP",
+    type: "deck",
+    deckKey: "dskp_standard",
     url: "",
     summary:
-      "Standard Kandungan & Standard Pembelajaran Fotografi Digital (Tingkatan 4): Keperluan fotografi dalam reka bentuk grafik, fitur dan fungsi kamera digital, asas resolusi, serta format imej.",
+      "4.2 Manipulasi Imej Digital (MS 38–40) dan 4.3 Ilustrasi Imej Digital (MS 41–42) lengkap dengan Standard Pembelajaran, Catatan, Nilai dan Standard Prestasi TP 1–6.",
   },
   panduan_pengguna: {
     title: "Royal Guidebook — Panduan Pengguna",
-    category: "Panduan",
-    type: "doc",
+    category: "Panduan · Manual Interaktif",
+    type: "deck",
+    deckKey: "panduan_pengguna",
     url: "",
     summary:
-      "Panduan navigasi Cloudy Wonderland untuk guru dan murid: tatal (scroll) atau klik 'Auto-Masuk' untuk melihat animasi dunia, gunakan Royal Sidebar untuk melompat dunia, dan gunakan Bar RPH 1 untuk alur pengajaran 60 minit.",
+      "Manual lengkap navigasi 9 dunia Cloudy Wonderland, kawalan Auto-Masuk, muzik latar, dan alur kelas RPH 1 (60 minit).",
   },
 
   // Babak 03: Castle of Five Pillars (Objektif Pembelajaran — Paparan Terus)
