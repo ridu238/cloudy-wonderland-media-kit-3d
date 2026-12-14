@@ -24,6 +24,7 @@ export default function CloudyExperience() {
 
   const pendingTimerRef = useRef(null);
   const audioRef = useRef(null);
+  const musicOnRef = useRef(true);
 
   const activeScene = SCENES.find((s) => s.id === activeSceneId) || SCENES[0];
   const mainIndex = MAIN_WORLDS.findIndex((w) => w.id === activeSceneId);
@@ -70,15 +71,25 @@ export default function CloudyExperience() {
 
   // Muzik latar berterusan merentasi semua dunia (loop tanpa henti selagi web dibuka)
   useEffect(() => {
+    musicOnRef.current = musicOn;
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.45;
 
     const tryPlay = () => {
-      if (!musicOn || !musicReady) return;
+      if (!musicOnRef.current || !musicReady) return;
+      audio.muted = false;
       audio
         .play()
-        .then(() => setMusicPlaying(true))
+        .then(() => {
+          if (!musicOnRef.current) {
+            audio.muted = true;
+            audio.pause();
+            setMusicPlaying(false);
+          } else {
+            setMusicPlaying(true);
+          }
+        })
         .catch(() => {
           // Browser sekat autoplay sebelum interaksi pertama; tunggu klik/sentuh pertama
         });
@@ -87,12 +98,14 @@ export default function CloudyExperience() {
     if (musicOn) {
       tryPlay();
     } else {
+      audio.muted = true;
       audio.pause();
       setMusicPlaying(false);
     }
 
-    const resumeOnFirstGesture = () => {
-      if (musicOn && audio.paused) {
+    const resumeOnFirstGesture = (e) => {
+      if (e?.target?.closest?.(".hud-pill--music")) return;
+      if (musicOnRef.current && audio.paused) {
         tryPlay();
       }
     };
@@ -107,17 +120,27 @@ export default function CloudyExperience() {
 
   const toggleMusic = () => {
     const audio = audioRef.current;
-    if (!musicReady) return;
     if (musicOn) {
+      musicOnRef.current = false;
       setMusicOn(false);
-      audio?.pause();
+      if (audio) {
+        audio.muted = true;
+        audio.pause();
+      }
       setMusicPlaying(false);
     } else {
+      if (!musicReady) return;
+      musicOnRef.current = true;
       setMusicOn(true);
-      audio
-        ?.play()
-        .then(() => setMusicPlaying(true))
-        .catch(() => {});
+      if (audio) {
+        audio.muted = false;
+        audio
+          .play()
+          .then(() => {
+            if (musicOnRef.current) setMusicPlaying(true);
+          })
+          .catch(() => {});
+      }
     }
   };
 
