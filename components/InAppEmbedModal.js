@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { RESOURCES, toEmbedUrl } from "../data/resources";
 import { MAIN_WORLDS } from "../data/scenes";
@@ -16,11 +16,19 @@ export default function InAppEmbedModal({
   onSwitchResource,
 }) {
   const frameWrapRef = useRef(null);
+  const [showActivityVideo, setShowActivityVideo] = useState(false);
+
   const open = Boolean(resourceKey) || showJourneyMap;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
   const slideDeck = resource?.deckKey ? SLIDE_DECKS[resource.deckKey] : null;
+  const isImageVideo = resource?.type === "image-video";
+  const activityVideoEmbed = isImageVideo ? toEmbedUrl(resource.videoUrl) : "";
   const embedUrl = resource ? toEmbedUrl(resource.url) : "";
   const isLocalVideo = Boolean(embedUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedUrl));
+
+  useEffect(() => {
+    setShowActivityVideo(false);
+  }, [resourceKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -74,7 +82,7 @@ export default function InAppEmbedModal({
                 </h2>
               </div>
               <div className="royal-modal__controls">
-                {!showJourneyMap && (embedUrl || slideDeck) && (
+                {!showJourneyMap && (embedUrl || slideDeck || isImageVideo) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -115,6 +123,60 @@ export default function InAppEmbedModal({
               <div ref={frameWrapRef} className="royal-modal__body">
                 {slideDeck ? (
                   <RoyalSlideDeck deck={slideDeck} />
+                ) : isImageVideo ? (
+                  <div className="royal-imgvid">
+                    {showActivityVideo && activityVideoEmbed ? (
+                      <>
+                        <div className="royal-imgvid__media">
+                          <iframe
+                            className="royal-modal__iframe"
+                            src={
+                              activityVideoEmbed.includes("?")
+                                ? `${activityVideoEmbed}&autoplay=1`
+                                : `${activityVideoEmbed}?autoplay=1`
+                            }
+                            title={`Video — ${resource.title}`}
+                            allow="fullscreen; autoplay; clipboard-write; encrypted-media"
+                            allowFullScreen
+                          />
+                        </div>
+                        <footer className="royal-imgvid__bar">
+                          <span className="royal-imgvid__note">
+                            Tayangan terus dalam web tanpa membuka tab baharu.
+                          </span>
+                          <button
+                            type="button"
+                            className="royal-action-btn"
+                            onClick={() => setShowActivityVideo(false)}
+                          >
+                            ← Kembali ke Penerangan Aktiviti
+                          </button>
+                        </footer>
+                      </>
+                    ) : (
+                      <>
+                        <div className="royal-imgvid__stage">
+                          <img
+                            src={resource.imageSrc}
+                            alt={resource.title}
+                            className="royal-imgvid__img"
+                          />
+                        </div>
+                        <footer className="royal-imgvid__bar">
+                          <span className="royal-imgvid__note">
+                            Selesai penerangan? Tekan butang di kanan untuk memainkan video YouTube terus di sini.
+                          </span>
+                          <button
+                            type="button"
+                            className="royal-action-btn royal-action-btn--gold"
+                            onClick={() => setShowActivityVideo(true)}
+                          >
+                            {resource.videoBtnLabel || "▶ Mainkan Video YouTube"}
+                          </button>
+                        </footer>
+                      </>
+                    )}
+                  </div>
                 ) : embedUrl ? (
                   isLocalVideo ? (
                     <video className="royal-modal__media" src={embedUrl} controls autoPlay />

@@ -167,11 +167,14 @@ export const RESOURCES = {
   // Babak 06: Royal Workshop (Aktiviti Interaktif)
   aktiviti_kotak_beracun: {
     title: "Stesen 1: Aktiviti Kotak Beracun",
-    category: "Aktiviti Interaktif · Langkah 1 RPH",
-    type: "activity",
+    category: "Aktiviti Interaktif · Langkah 1 RPH (Explore · 10 Minit)",
+    type: "image-video",
+    imageSrc: "/activities/kotak-beracun.jpg",
+    videoUrl: "https://youtu.be/RO75uUZiAw0?si=4VdtWGNczyYqjJdK",
+    videoBtnLabel: "▶ Mainkan Video Lagu Kotak Beracun",
     url: "",
     summary:
-      "Langkah 1 (Explore — 10 minit): Murid mengedarkan squishy mengikut muzik. Murid yang memegangnya apabila muzik berhenti menyatakan keperluan fotografi dalam reka bentuk grafik. (Modul interaktif penuh akan dibina pada fasa seterusnya.)",
+      "Langkah 1 (Explore — 10 minit): Murid mengedarkan squishy mengikut muzik. Murid yang memegangnya apabila muzik berhenti menyatakan keperluan fotografi dalam reka bentuk grafik.",
   },
   aktiviti_padanan: {
     title: "Stesen 2: Padanan Fitur Kamera",

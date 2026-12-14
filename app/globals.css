@@ -1606,6 +1606,70 @@ button:disabled {
   }
 }
 
+/* ================================
+   IMAGE + YOUTUBE IN-APP VIEWER (KOTAK BERACUN)
+================================ */
+.royal-imgvid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(244, 198, 229, 0.16), transparent 45%),
+    #0e1330;
+}
+
+.royal-imgvid__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  overflow: hidden;
+}
+
+.royal-imgvid__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1.5px solid rgba(226, 190, 105, 0.48);
+  box-shadow: 0 14px 36px rgba(4, 7, 22, 0.65);
+}
+
+.royal-imgvid__media {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #000;
+}
+
+.royal-imgvid__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: rgba(11, 15, 36, 0.92);
+  border-top: 1px solid rgba(226, 190, 105, 0.34);
+}
+
+.royal-imgvid__note {
+  font-size: 12.5px;
+  color: var(--cw-muted);
+}
+
+.royal-action-btn--gold {
+  color: var(--cw-night);
+  background: linear-gradient(135deg, #f9e4ad, var(--cw-gold));
+  border-color: #fff2c6;
+  font-weight: 700;
+}
+
 /* Journey Map Grid */
 .journey-grid {
   flex: 1;
