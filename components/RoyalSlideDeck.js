@@ -128,28 +128,107 @@ export default function RoyalSlideDeck({ deck }) {
               </div>
             )}
 
-            {/* Layout: Table (Standard Prestasi TP 1–6) */}
+            {/* Layout: Table (2 or 3 columns) */}
             {slide.layout === "table" && Array.isArray(slide.rows) && (
-              <div className="rdeck__table-wrap">
-                <table className="rdeck__table">
-                  <thead>
-                    <tr>
-                      {slide.columns.map((col) => (
-                        <th key={col}>{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {slide.rows.map((row) => (
-                      <tr key={row[0]}>
-                        <td className="rdeck__tp-cell">
-                          <span>TP {row[0]}</span>
-                        </td>
-                        <td>{row[1]}</td>
+              <>
+                <div className="rdeck__table-wrap">
+                  <table className="rdeck__table">
+                    <thead>
+                      <tr>
+                        {slide.columns.map((col) => (
+                          <th key={col}>{col}</th>
+                        ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {slide.rows.map((row) => (
+                        <tr key={row[0]}>
+                          <td className="rdeck__key-cell">
+                            <span>{row[0]}</span>
+                          </td>
+                          {row.slice(1).map((cell, ci) => (
+                            <td key={ci}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {slide.footnote && <p className="rdeck__footnote">{slide.footnote}</p>}
+              </>
+            )}
+
+            {/* Layout: Specimens (4 Cameras / 4 Image Formats) */}
+            {slide.layout === "specimens" && Array.isArray(slide.specimens) && (
+              <div className="rdeck__specimens">
+                {slide.specimens.map((sp) => (
+                  <div key={sp.tag} className="rdeck__specimen-card">
+                    <div className="rdeck__specimen-head">
+                      <span className="rdeck__specimen-tag">{sp.tag}</span>
+                      <h4>{sp.name}</h4>
+                    </div>
+                    <ul>
+                      {sp.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Layout: Compare (Cetakan vs Paparan Skrin) */}
+            {slide.layout === "compare" && Array.isArray(slide.cards) && (
+              <>
+                <div className="rdeck__compare">
+                  {slide.cards.map((c) => (
+                    <div key={c.label} className="rdeck__compare-card">
+                      <span className="rdeck__compare-label">{c.label}</span>
+                      <div className="rdeck__compare-metric">{c.metric}</div>
+                      <span className="rdeck__compare-unit">{c.unit}</span>
+                      <p>{c.detail}</p>
+                    </div>
+                  ))}
+                </div>
+                {slide.footnote && <p className="rdeck__footnote">{slide.footnote}</p>}
+              </>
+            )}
+
+            {/* Layout: Visual Infographic Slide */}
+            {slide.layout === "visual" && slide.imageSrc && (
+              <div className="rdeck__visual-wrap">
+                <img src={slide.imageSrc} alt={slide.title} className="rdeck__visual-img" />
+                {slide.caption && <p className="rdeck__footnote">{slide.caption}</p>}
+              </div>
+            )}
+
+            {/* Layout: Visual + Compact Table Split (Dial Mode + Camera Diagram) */}
+            {slide.layout === "visual-table" && Array.isArray(slide.rows) && (
+              <div className="rdeck__split">
+                <div className="rdeck__split-img-box">
+                  <img src={slide.imageSrc} alt={slide.title} className="rdeck__split-img" />
+                </div>
+                <div className="rdeck__table-wrap">
+                  <table className="rdeck__table">
+                    <thead>
+                      <tr>
+                        {slide.columns.map((col) => (
+                          <th key={col}>{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {slide.rows.map((row) => (
+                        <tr key={row[0]}>
+                          <td className="rdeck__key-cell">
+                            <span>{row[0]}</span>
+                          </td>
+                          <td>{row[1]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
 

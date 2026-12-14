@@ -89,12 +89,12 @@ export const SLIDE_DECKS = {
         title: "Standard Prestasi 4.1 (Tahap Penguasaan 1 – 6)",
         columns: ["TP", "Tafsiran"],
         rows: [
-          ["1", "Mengenal pasti fitur dan fungsi kamera digital."],
-          ["2", "Menerangkan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
-          ["3", "Menghasilkan imej fotografi dengan mengaplikasikan pengetahuan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
-          ["4", "Membuat analisis kesesuaian penggunaan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field) dan komposisi rule of thirds dalam karya fotografi."],
-          ["5", "Menilai karya fotografi dengan membuat justifikasi keperluan penyuntingan imej fotografi dalam penghasilan karya fotografi secara rasional."],
-          ["6", "Membina portfolio atau e-portfolio karya fotografi editorial, kreatif dan komersial dengan menekankan aspek kandungan dan nilai estetika secara beretika, sistematik, bermakna dan kreatif."],
+          ["TP 1", "Mengenal pasti fitur dan fungsi kamera digital."],
+          ["TP 2", "Menerangkan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
+          ["TP 3", "Menghasilkan imej fotografi dengan mengaplikasikan pengetahuan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
+          ["TP 4", "Membuat analisis kesesuaian penggunaan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field) dan komposisi rule of thirds dalam karya fotografi."],
+          ["TP 5", "Menilai karya fotografi dengan membuat justifikasi keperluan penyuntingan imej fotografi dalam penghasilan karya fotografi secara rasional."],
+          ["TP 6", "Membina portfolio atau e-portfolio karya fotografi editorial, kreatif dan komersial dengan menekankan aspek kandungan dan nilai estetika secara beretika, sistematik, bermakna dan kreatif."],
         ],
       },
       {
@@ -162,12 +162,12 @@ export const SLIDE_DECKS = {
         title: "Standard Prestasi (Tahap Penguasaan 1 – 6)",
         columns: ["TP", "Tafsiran"],
         rows: [
-          ["1", "Menyatakan mod warna, saiz dan resolusi imej berdasarkan keperluan karya grafik."],
-          ["2", "Menerangkan fungsi alat dan fitur dalam teknik suntingan imej."],
-          ["3", "Menghasilkan karya grafik dengan menggunakan teknik suntingan dan manipulasi imej."],
-          ["4", "Membuat analisis kesesuaian kesan khas imej dan teks dalam karya grafik."],
-          ["5", "Menilai karya grafik dengan membuat justifikasi keperluan penambahbaikan berdasarkan elemen dan prinsip rekaan grafik secara rasional."],
-          ["6", "Menghasilkan karya grafik bertema dengan menekankan aspek kandungan dan nilai estetika secara beretika, sistematik, bermakna dan kreatif."],
+          ["TP 1", "Menyatakan mod warna, saiz dan resolusi imej berdasarkan keperluan karya grafik."],
+          ["TP 2", "Menerangkan fungsi alat dan fitur dalam teknik suntingan imej."],
+          ["TP 3", "Menghasilkan karya grafik dengan menggunakan teknik suntingan dan manipulasi imej."],
+          ["TP 4", "Membuat analisis kesesuaian kesan khas imej dan teks dalam karya grafik."],
+          ["TP 5", "Menilai karya grafik dengan membuat justifikasi keperluan penambahbaikan berdasarkan elemen dan prinsip rekaan grafik secara rasional."],
+          ["TP 6", "Menghasilkan karya grafik bertema dengan menekankan aspek kandungan dan nilai estetika secara beretika, sistematik, bermakna dan kreatif."],
         ],
       },
       {
@@ -353,6 +353,279 @@ export const SLIDE_DECKS = {
             ],
           },
         ],
+      },
+    ],
+  },
+
+  // ==========================================================
+  // 04. ROYAL PROJECTION HALL — 5 SKRIN (MASING-MASING 3 SLAID)
+  // ==========================================================
+  proj_pengenalan: {
+    deckTitle: "4.1.1 — Pengenalan Fotografi Digital",
+    deckSubtitle: "Mengapa Fotografi Penting dalam Reka Bentuk Grafik? · Buku Teks m.s. 136",
+    slides: [
+      {
+        id: "p1-s1",
+        badge: "4.1.1 · Slaid 1 daripada 3 · Buku Teks m.s. 136",
+        layout: "columns",
+        title: "Maksud & Penggunaan Fotografi",
+        lead: "Fotografi ialah seni, proses atau pekerjaan mengambil dan menghasilkan imej — digunakan dalam seni, perniagaan, sains, komunikasi massa, hobi serta sumber pendapatan.",
+        columns: [
+          {
+            heading: "Media Penggunaan",
+            points: ["Surat khabar", "Majalah", "Buku", "Papan iklan", "Televisyen"],
+          },
+          {
+            heading: "Kepentingan Imej Fotografi",
+            points: [
+              "Menyampaikan maklumat dengan cepat dan tepat.",
+              "Mempromosikan produk serta perkhidmatan.",
+              "Meningkatkan kualiti reka bentuk grafik.",
+              "Membangkitkan emosi dan menarik perhatian audiens.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "p1-s2",
+        badge: "4.1.1 · Slaid 2 daripada 3 · Peranan Imej",
+        layout: "table",
+        title: "Peranan Imej Foto dalam Karya Grafik",
+        lead: "Empat peranan teras yang menjadikan sesebuah karya grafik lebih berkesan:",
+        columns: ["Peranan", "Penerangan"],
+        rows: [
+          ["Pernyataan cerita", "Menyampaikan cerita dan isi kandungan karya."],
+          ["Menyokong idea", "Menghubungkan teks dengan kreativiti manusia."],
+          ["Menarik minat", "Merangsang minat dan perhatian pembaca."],
+          ["Membangkitkan emosi", "Membentuk perasaan atau suasana sesuatu karya."],
+        ],
+      },
+      {
+        id: "p1-s3",
+        badge: "4.1.1 · Slaid 3 daripada 3 · Rujukan Visual",
+        layout: "visual",
+        title: "Ringkasan Visual 4.1.1",
+        imageSrc: "/notes/nota-4-1-1-keperluan.jpg",
+        caption: "Rujukan: Buku teks muka surat 136 — Maksud, peranan imej foto dan tujuh fungsi khusus fotografi.",
+      },
+    ],
+  },
+
+  proj_keperluan: {
+    deckTitle: "4.1.1 — Tujuh Fungsi Khusus Imej Fotografi",
+    deckSubtitle: "Keperluan Fotografi dalam Reka Bentuk Grafik · Buku Teks m.s. 136",
+    slides: [
+      {
+        id: "p2-s1",
+        badge: "4.1.1 · Slaid 1 daripada 3 · Fungsi 1 – 4",
+        layout: "list",
+        title: "Tujuh Fungsi Khusus Imej Fotografi (1 – 4)",
+        lead: "Bagaimana imej foto membantu pembaca memahami maksud dan konsep karya grafik:",
+        items: [
+          { code: "01", text: "Memberikan gambaran tentang karya yang hendak disampaikan." },
+          { code: "02", text: "Memberikan bayangan tentang langkah kerja jurufoto." },
+          { code: "03", text: "Menghubungkan teks karya dengan kreativiti dan individual manusia." },
+          { code: "04", text: "Menerangkan konsep karya." },
+        ],
+      },
+      {
+        id: "p2-s2",
+        badge: "4.1.1 · Slaid 2 daripada 3 · Fungsi 5 – 7",
+        layout: "list",
+        title: "Tujuh Fungsi Khusus Imej Fotografi (5 – 7)",
+        lead: "Bagaimana imej foto membina suasana serta mengekalkan tumpuan audiens:",
+        items: [
+          { code: "05", text: "Mencipta suasana dalam berkarya." },
+          { code: "06", text: "Merangsang minat pembaca terhadap keseluruhan pesanan." },
+          { code: "07", text: "Menarik perhatian pembaca." },
+        ],
+      },
+      {
+        id: "p2-s3",
+        badge: "4.1.1 · Slaid 3 daripada 3 · Rujukan Visual",
+        layout: "visual",
+        title: "Peta Ringkas 7 Fungsi Khusus Fotografi",
+        imageSrc: "/notes/nota-4-1-1-keperluan.jpg",
+        caption: "Rujukan: Buku teks muka surat 136 — Gunakan senarai 7 fungsi khusus ini untuk aktiviti Kotak Beracun.",
+      },
+    ],
+  },
+
+  proj_fitur: {
+    deckTitle: "4.1.2 — Fitur dan Fungsi Kamera Digital",
+    deckSubtitle: "Mengenali Kamera Digital dan Bahagiannya · Buku Teks m.s. 137 – 139",
+    slides: [
+      {
+        id: "p3-s1",
+        badge: "4.1.2 · Slaid 1 daripada 3 · Jenis Kamera Digital",
+        layout: "specimens",
+        title: "Empat Jenis Kamera Digital",
+        lead: "Kamera ialah alat optik untuk merakam dan menyimpan gambar serta video menjadi imej digital.",
+        specimens: [
+          {
+            tag: "01",
+            name: "Compact Camera",
+            points: ["Saiz kecil dan mudah dibawa.", "Lensa tetap dengan jarak zum terhad.", "Perincian imej lebih terhad."],
+          },
+          {
+            tag: "02",
+            name: "DSLR",
+            points: ["Banyak pilihan tetapan manual.", "Lensa boleh ditukar ganti.", "Menghasilkan imej lebih bervariasi."],
+          },
+          {
+            tag: "03",
+            name: "Bridge Camera",
+            points: ["Serba boleh dengan lensa tetap.", "Lebih ringan daripada kamera SLR.", "Kawalan manual ISO & aperture."],
+          },
+          {
+            tag: "04",
+            name: "Smartphone",
+            points: ["Kamera bersaiz kecil terbina dalam telefon.", "Mudah digunakan untuk rakaman harian."],
+          },
+        ],
+      },
+      {
+        id: "p3-s2",
+        badge: "4.1.2 · Slaid 2 daripada 3 · 9 Bahagian Kamera",
+        layout: "table",
+        title: "Sembilan Fitur dan Fungsi Kamera Digital",
+        columns: ["Fitur", "Fungsi"],
+        rows: [
+          ["1. Dial Mode", "Memilih mod rakaman seperti AUTO, M, P, S, A dan Scene."],
+          ["2. Shutter Button", "Merakam foto. Tekanan separuh mengunci fokus dan mengukur pencahayaan."],
+          ["3. Lens", "Menentukan ketajaman dan kedalaman foto. Boleh ditukar pada DSLR."],
+          ["4. Lens Focus", "Memfokuskan kawasan atau objek yang ingin dilihat dengan jelas."],
+          ["5. Lens Release Button", "Membuka atau menanggalkan lensa daripada badan kamera."],
+          ["6. Flash", "Memberikan pencahayaan tambahan mengikut keadaan persekitaran."],
+          ["7. Memory Card", "Menyimpan gambar dan rakaman foto."],
+          ["8. Viewfinder", "Membantu pengguna melihat dan memfokuskan sasaran."],
+          ["9. Monitor", "Memaparkan foto, live preview dan menu kamera."],
+        ],
+      },
+      {
+        id: "p3-s3",
+        badge: "4.1.2 · Slaid 3 daripada 3 · Mod Dial Mode · m.s. 137–139",
+        layout: "visual-table",
+        title: "Contoh Mod pada Dial Mode & Rajah Kamera",
+        imageSrc: "/notes/nota-4-1-2-kamera.jpg",
+        columns: ["Mod", "Fungsi"],
+        rows: [
+          ["AUTO", "Kamera menentukan tetapan secara automatik."],
+          ["M (Manual)", "Jurufoto menentukan tetapan kamera sendiri."],
+          ["P (Program)", "Dedahan automatik dengan beberapa tetapan boleh diubah."],
+          ["S (Shutter Priority)", "Pengguna menetapkan kelajuan shutter."],
+          ["A (Aperture Priority)", "Pengguna menetapkan bukaan aperture."],
+          ["Scene", "Memilih mod mengikut jenis subjek atau situasi."],
+        ],
+      },
+    ],
+  },
+
+  proj_resolusi: {
+    deckTitle: "4.1.3 — Menetapkan Asas Resolusi Imej",
+    deckSubtitle: "Memahami Resolusi dan Saiz Imej · Buku Teks m.s. 140 – 141",
+    slides: [
+      {
+        id: "p4-s1",
+        badge: "4.1.3 · Slaid 1 daripada 3 · Empat Asas Resolusi",
+        layout: "table",
+        title: "Apakah Resolusi Imej?",
+        lead: "Resolusi imej merujuk kepada tahap perincian imej digital berdasarkan jumlah piksel dan tetapan resolusinya.",
+        columns: ["Istilah", "Maksud"],
+        rows: [
+          ["Pixel", "Titik kecil berwarna yang membentuk imej digital."],
+          ["Megapixel (MP)", "Unit bersamaan satu juta piksel."],
+          ["PPI", "Bilangan piksel bagi setiap inci pada imej yang dipaparkan di skrin."],
+          ["DPI", "Bilangan titik dakwat bagi setiap inci yang dihasilkan oleh pencetak."],
+        ],
+        footnote: "Lebih banyak piksel menyimpan lebih banyak perincian. PPI menentukan kepadatan paparan skrin, manakala DPI berkaitan keupayaan pencetak.",
+      },
+      {
+        id: "p4-s2",
+        badge: "4.1.3 · Slaid 2 daripada 3 · Saiz Cetakan",
+        layout: "table",
+        title: "Contoh Saiz Cetakan & Resolusi Imej",
+        lead: "Resolusi imej digital ditentukan oleh jumlah piksel pada lebar dan tinggi imej:",
+        columns: ["Saiz Foto", "Ukuran", "Resolusi Dicadangkan"],
+        rows: [
+          ["3R", "3.5 × 5 inci", "1051 × 1500 (1.5 MP)"],
+          ["4R", "4 × 6 inci", "1205 × 1795 (2.1 MP)"],
+          ["8R", "8 × 10 inci", "2398 × 3000 (7.1 MP)"],
+        ],
+        footnote: "Semakin besar saiz cetakan yang diperlukan, semakin tinggi jumlah piksel dan Megapixel yang diperlukan supaya gambar kekal tajam.",
+      },
+      {
+        id: "p4-s3",
+        badge: "4.1.3 · Slaid 3 daripada 3 · Perbandingan Visual",
+        layout: "visual",
+        title: "Rajah Perbandingan Resolusi & Cetakan",
+        imageSrc: "/notes/nota-4-1-3-resolusi-format.jpg",
+        caption: "Rujukan: Buku teks muka surat 140–141 — Perbezaan resolusi tinggi vs rendah serta saiz cetakan 3R, 4R dan 8R.",
+      },
+    ],
+  },
+
+  proj_format: {
+    deckTitle: "4.1.3 — Empat Format Fail & Pemilihan Resolusi",
+    deckSubtitle: "RAW, JPEG, TIFF, BMP & Tujuan Penggunaan · Buku Teks m.s. 140 – 141",
+    slides: [
+      {
+        id: "p5-s1",
+        badge: "4.1.3 · Slaid 1 daripada 3 · Format Fail Imej",
+        layout: "specimens",
+        title: "Empat Format Fail Imej Fotografi",
+        lead: "Setiap format fail mempunyai ciri mampatan, kualiti dan tujuan kegunaan tersendiri:",
+        specimens: [
+          {
+            tag: "RAW",
+            name: "Format Mentah",
+            points: ["Merakam gambar tanpa proses tambahan.", "Menyimpan maklumat penuh untuk suntingan profesional."],
+          },
+          {
+            tag: "JPEG",
+            name: "Format Mampat Meluas",
+            points: ["Saiz fail kecil dan diterima secara meluas.", "Mempunyai tahap kualiti Fine, Normal dan Basic."],
+          },
+          {
+            tag: "TIFF",
+            name: "Format Percetakan",
+            points: ["Saiz fail besar dengan kualiti imej yang baik.", "Sesuai untuk percetakan dan penerbitan."],
+          },
+          {
+            tag: "BMP",
+            name: "Format Raster Asas",
+            points: ["Grafik raster untuk imej berwarna dan monokrom.", "Tidak boleh dimampatkan."],
+          },
+        ],
+      },
+      {
+        id: "p5-s2",
+        badge: "4.1.3 · Slaid 2 daripada 3 · Pemilihan Resolusi",
+        layout: "compare",
+        title: "Memilih Resolusi Berdasarkan Tujuan",
+        cards: [
+          {
+            label: "Cetakan",
+            metric: "300 – 4800",
+            unit: "DPI dicadangkan",
+            detail: "Digunakan untuk buku, poster, majalah dan cetakan foto beresolusi tinggi (serasi format TIFF / RAW).",
+          },
+          {
+            label: "Paparan Skrin",
+            metric: "72 – 300",
+            unit: "DPI / PPI dicadangkan",
+            detail: "Digunakan untuk laman web, pembentangan dan media sosial supaya fail kekal ringan (serasi format JPEG).",
+          },
+        ],
+        footnote: "Kesimpulan: Resolusi dan format imej perlu dipilih mengikut tujuan penggunaan supaya imej sesuai untuk cetakan atau paparan digital.",
+      },
+      {
+        id: "p5-s3",
+        badge: "4.1.3 · Slaid 3 daripada 3 · Rujukan Visual",
+        layout: "visual",
+        title: "Ringkasan Format & Resolusi (m.s. 140–141)",
+        imageSrc: "/notes/nota-4-1-3-resolusi-format.jpg",
+        caption: "Rujukan: Buku teks muka surat 140–141 — Padankan format fail dan DPI mengikut situasi cetakan atau paparan digital.",
       },
     ],
   },

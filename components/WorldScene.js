@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import HotspotStage from "./HotspotStage";
 
-const BASE_W = 1024;
-const BASE_H = 576;
+const BASE_W = 1280;
+const BASE_H = 720;
 
 function computeCoverBox(vw, vh) {
   const scale = Math.max(vw / BASE_W, vh / BASE_H);
@@ -20,7 +20,7 @@ function computeCoverBox(vw, vh) {
 }
 
 function frameUrl(folder, frameNum) {
-  return `${folder}/ezgif-frame-${String(frameNum).padStart(3, "0")}.jpg`;
+  return `${folder}/ezgif-frame-${String(frameNum).padStart(3, "0")}.webp`;
 }
 
 function buildPriorityOrder(total) {

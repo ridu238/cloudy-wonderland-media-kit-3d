@@ -17,7 +17,7 @@ export const SCENES = [
     engine: "sequence",
     folder: "/scenes/kapal",
     startFrame: 1,
-    endFrame: 121,
+    endFrame: 61,
     scrollHeight: "400vh",
     hero: {
       eyebrow: "Cloudy Wonderland · Fotografi Digital Tingkatan 4",
@@ -93,7 +93,7 @@ export const SCENES = [
     engine: "sequence",
     folder: "/scenes/train2",
     startFrame: 1,
-    endFrame: 169,
+    endFrame: 85,
     scrollHeight: "420vh",
     hero: {
       eyebrow: "Stesen Ekspres Awan",
@@ -184,8 +184,8 @@ export const SCENES = [
     badge: "03 · Castle of Five Pillars · Objektif Pembelajaran",
     engine: "sequence",
     folder: "/scenes/train",
-    startFrame: 12,
-    endFrame: 81,
+    startFrame: 1,
+    endFrame: 70,
     scrollHeight: "360vh",
     hero: {
       eyebrow: "Lima Menara Istana Awan",
@@ -692,7 +692,7 @@ export const SCENES = [
     subtitle: "Eksplorasi & Praktikal",
     badge: "09 · Royal Discovery Laboratory · Eksplorasi & Praktikal",
     engine: "lab",
-    mainImage: "/scenes/stesen/mainstesen.jpg",
+    mainImage: "/scenes/stesen/mainstesen.webp",
     stations: [
       {
         id: "camera-explorer",
@@ -701,7 +701,7 @@ export const SCENES = [
         x: 54,
         y: 39,
         variant: "center",
-        image: "/scenes/stesen/stesen2.jpg",
+        image: "/scenes/stesen/stesen2.webp",
         resourceKey: "lab_camera",
         description:
           "Terokai sembilan bahagian dan fitur kamera digital di meja komponen kamera.",
@@ -716,7 +716,7 @@ export const SCENES = [
         x: 85,
         y: 48,
         variant: "left",
-        image: "/scenes/stesen/stesen3.jpg",
+        image: "/scenes/stesen/stesen3.webp",
         resourceKey: "lab_resolution",
         description:
           "Bandingkan asas resolusi imej serta ciri format fail RAW, JPEG, TIFF, dan BMP.",
@@ -732,7 +732,7 @@ export const SCENES = [
         x: 15,
         y: 46,
         variant: "right",
-        image: "/scenes/stesen/stesen1.jpg",
+        image: "/scenes/stesen/stesen1.webp",
         resourceKey: "lab_keperluan",
         description:
           "Lihat contoh koleksi fotografi grafik bagi mengukuhkan pemahaman tujuh keperluan fotografi.",
@@ -752,7 +752,7 @@ export const SCENES = [
     engine: "sequence",
     folder: "/scenes/mc2",
     startFrame: 1,
-    endFrame: 101,
+    endFrame: 51,
     scrollHeight: "380vh",
     isSpecial: true,
     hero: {

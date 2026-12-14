@@ -80,46 +80,51 @@ export const RESOURCES = {
       "Menetapkan 1 daripada 4 format imej fotografi yang bersesuaian.",
   },
 
-  // Babak 04: Royal Projection Hall (Pengenalan Dunia Fotografi)
+  // Babak 04: Royal Projection Hall (Slaid Pengenalan Dunia Fotografi — 3 Slaid Setiap Skrin)
   proj_pengenalan: {
-    title: "Skrin 1: Pengenalan Fotografi Digital & Set Induksi",
-    category: "Slaid Pengenalan",
-    type: "slides",
+    title: "Skrin 1: 4.1.1 Pengenalan Fotografi Digital",
+    category: "Slaid Pengenalan · 4.1.1 (m.s. 136)",
+    type: "deck",
+    deckKey: "proj_pengenalan",
     url: "",
     summary:
-      "Set Induksi (Engage — 10 minit): Bandingkan dua poster/gambar — satu menggunakan fotografi dan satu tanpa fotografi. Murid berbincang dalam kumpulan untuk mengenal pasti perbezaannya.",
+      "Maksud fotografi, media penggunaan, kepentingan serta empat peranan imej foto dalam karya grafik.",
   },
   proj_keperluan: {
-    title: "Skrin 2: Keperluan Fotografi",
-    category: "Slaid Pengenalan",
-    type: "slides",
+    title: "Skrin 2: 4.1.1 Tujuh Fungsi Khusus Imej Fotografi",
+    category: "Slaid Pengenalan · 4.1.1 (m.s. 136)",
+    type: "deck",
+    deckKey: "proj_keperluan",
     url: "",
     summary:
-      "Slaid pengenalan mengenai kepentingan dan aplikasi fotografi dalam reka bentuk grafik moden.",
+      "Tujuh fungsi khusus imej fotografi dalam menyampaikan konsep, suasana, dan menarik perhatian pembaca.",
   },
   proj_fitur: {
-    title: "Skrin 3: Fitur dan Fungsi Kamera",
-    category: "Slaid Pengenalan",
-    type: "slides",
+    title: "Skrin 3: 4.1.2 Fitur dan Fungsi Kamera Digital",
+    category: "Slaid Pengenalan · 4.1.2 (m.s. 137–139)",
+    type: "deck",
+    deckKey: "proj_fitur",
     url: "",
     summary:
-      "Gambaran keseluruhan 9 fitur kamera digital sebelum sesi demonstrasi video dan aktiviti padanan.",
+      "Empat jenis kamera digital, sembilan fitur dan fungsi kamera, serta enam contoh mod pada Dial Mode.",
   },
   proj_resolusi: {
-    title: "Skrin 4: Resolusi Imej",
-    category: "Slaid Pengenalan",
-    type: "slides",
+    title: "Skrin 4: 4.1.3 Asas Resolusi & Saiz Imej",
+    category: "Slaid Pengenalan · 4.1.3 (m.s. 140–141)",
+    type: "deck",
+    deckKey: "proj_resolusi",
     url: "",
     summary:
-      "Pengenalan konsep resolusi imej, kejelasan piksel, dan perbezaan resolusi web berbanding cetakan.",
+      "Empat asas resolusi (Pixel, Megapixel, PPI, DPI) serta contoh ukuran cetakan 3R, 4R dan 8R.",
   },
   proj_format: {
-    title: "Skrin 5: Format Imej",
-    category: "Slaid Pengenalan",
-    type: "slides",
+    title: "Skrin 5: 4.1.3 Format Fail & Pemilihan Resolusi",
+    category: "Slaid Pengenalan · 4.1.3 (m.s. 140–141)",
+    type: "deck",
+    deckKey: "proj_format",
     url: "",
     summary:
-      "Pengenalan empat format imej utama dalam grafik digital: RAW, JPEG, TIFF, dan BMP.",
+      "Empat format imej utama (RAW, JPEG, TIFF, BMP) serta pemilihan resolusi untuk cetakan berbanding paparan skrin.",
   },
 
   // Babak 05: Royal Knowledge Library (Nota Infografik & Buku Teks)
