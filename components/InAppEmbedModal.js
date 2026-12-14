@@ -6,6 +6,12 @@ import { RESOURCES, toEmbedUrl } from "../data/resources";
 import { MAIN_WORLDS } from "../data/scenes";
 import { SLIDE_DECKS } from "../data/slideDecks";
 import RoyalSlideDeck from "./RoyalSlideDeck";
+import Camera3DGame from "./activities/Camera3DGame";
+import ResolutionExplorerGame from "./activities/ResolutionExplorerGame";
+import FormatExplorerGame from "./activities/FormatExplorerGame";
+import CaseStudyGame from "./activities/CaseStudyGame";
+import KeperluanGame from "./activities/KeperluanGame";
+import ExitTicketAnalyzer from "./activities/ExitTicketAnalyzer";
 
 export default function InAppEmbedModal({
   resourceKey,
@@ -21,6 +27,7 @@ export default function InAppEmbedModal({
   const open = Boolean(resourceKey) || showJourneyMap;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
   const slideDeck = resource?.deckKey ? SLIDE_DECKS[resource.deckKey] : null;
+  const isInteractive = resource?.type === "interactive" && Boolean(resource?.interactiveKey);
   const isImageOnly = resource?.type === "image" && Boolean(resource?.imageSrc);
   const isImageVideo = resource?.type === "image-video";
   const activityVideoEmbed = isImageVideo ? toEmbedUrl(resource.videoUrl) : "";
@@ -83,7 +90,7 @@ export default function InAppEmbedModal({
                 </h2>
               </div>
               <div className="royal-modal__controls">
-                {!showJourneyMap && (embedUrl || slideDeck || isImageVideo || isImageOnly) && (
+                {!showJourneyMap && (embedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -124,6 +131,16 @@ export default function InAppEmbedModal({
               <div ref={frameWrapRef} className="royal-modal__body">
                 {slideDeck ? (
                   <RoyalSlideDeck deck={slideDeck} />
+                ) : isInteractive ? (
+                  <>
+                    {resource.interactiveKey === "camera3d" && <Camera3DGame initialMode="explore" />}
+                    {resource.interactiveKey === "padanan3d" && <Camera3DGame initialMode="match3d" />}
+                    {resource.interactiveKey === "resolution" && <ResolutionExplorerGame />}
+                    {resource.interactiveKey === "format" && <FormatExplorerGame />}
+                    {resource.interactiveKey === "casestudy" && <CaseStudyGame />}
+                    {resource.interactiveKey === "keperluan" && <KeperluanGame />}
+                    {resource.interactiveKey === "exit_ticket" && <ExitTicketAnalyzer />}
+                  </>
                 ) : isImageOnly ? (
                   <div className="royal-imgvid">
                     <div className="royal-imgvid__stage">

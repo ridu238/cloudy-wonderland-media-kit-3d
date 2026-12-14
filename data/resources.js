@@ -190,20 +190,22 @@ export const RESOURCES = {
       "Langkah 1 (Explore — 10 minit): Murid mengedarkan squishy mengikut muzik. Murid yang memegangnya apabila muzik berhenti menyatakan keperluan fotografi dalam reka bentuk grafik.",
   },
   aktiviti_padanan: {
-    title: "Stesen 2: Padanan Fitur Kamera",
-    category: "Aktiviti Interaktif · Langkah 2 RPH",
-    type: "activity",
+    title: "Stesen 2: Padanan Fitur Kamera 3D (Bebas 360°)",
+    category: "Aktiviti Interaktif · Langkah 2 RPH (Explain)",
+    type: "interactive",
+    interactiveKey: "padanan3d",
     url: "",
     summary:
-      "Langkah 2 (Explain — 20 minit): Selepas video demonstrasi AI, murid berpasangan memadankan 9 nama fitur dengan fungsi kamera digital yang betul.",
+      "Langkah 2 (Explain — 20 minit): Pusing model kamera DSLR 3D 360° dan seret kesemua 9 nama fitur ke pin bahagian kamera yang betul.",
   },
   aktiviti_masalah: {
-    title: "Stesen 3: Penyelesaian Masalah Fotografi",
-    category: "Aktiviti Interaktif · Langkah 3 RPH",
-    type: "activity",
+    title: "Stesen 3: Penyelesaian Masalah Fotografi (Kad Situasi)",
+    category: "Aktiviti Interaktif · Langkah 3 RPH (Elaborate)",
+    type: "interactive",
+    interactiveKey: "casestudy",
     url: "",
     summary:
-      "Langkah 3 (Elaborate — 15 minit): Murid berbincang dalam kumpulan menyelesaikan kad situasi dengan memilih asas resolusi dan format imej yang paling sesuai.",
+      "Langkah 3 (Elaborate — 15 minit): Seret pilihan asas resolusi dan format imej yang paling tepat bagi setiap kad situasi kumpulan.",
   },
 
   // Babak 07: Royal Cinema Garden (Video & Bahan Pengajaran)
@@ -281,46 +283,51 @@ export const RESOURCES = {
     summary: "Kuiz perbandingan format fail imej RAW, JPEG, TIFF, dan BMP.",
   },
   exit_ticket: {
-    title: "Penutup RPH: Exit Ticket Refleksi Murid",
-    category: "Penutup · Evaluate (5 Minit)",
-    type: "activity",
+    title: "Penutup RPH: Exit Ticket & Analisis Kefahaman Kelas",
+    category: "Penutup · Evaluate (5 Minit · Simulasi Tanpa Database)",
+    type: "interactive",
+    interactiveKey: "exit_ticket",
     url: "",
     summary:
-      "Penutup (Evaluate — 5 minit): Murid menulis tahap kefahaman serta persoalan yang masih belum difahami pada kertas kecil (Exit Ticket) dan memasukkannya ke dalam kotak khas.",
+      "Mengumpulkan respon kefahaman murid sepanjang kelas, menganalisis subtopik terlemah serta menjana cadangan penambahbaikan dan tindakan susulan.",
   },
 
-  // Babak 09: Royal Discovery Laboratory (Explorer)
+  // Babak 09: Royal Discovery Laboratory (Permainan & Simulasi Interaktif)
   lab_camera: {
-    title: "Stesen 1: Camera Explorer (9 Bahagian Kamera)",
-    category: "Eksplorasi & Praktikal",
-    type: "explorer",
+    title: "Stesen 1: Camera Explorer 3D (9 Bahagian Kamera)",
+    category: "Eksplorasi & Praktikal · Model 3D 360°",
+    type: "interactive",
+    interactiveKey: "camera3d",
     url: "",
     summary:
-      "Eksplorasi interaktif 9 bahagian dan fitur kamera digital. (Panel simulasi penuh akan ditambah pada fasa ciri lanjutan.)",
+      "Terokai kamera DSLR 3D 360°, uji Dial Mode & Flash secara langsung, atau mainkan mod padanan 9 bahagian kamera.",
   },
   lab_resolution: {
-    title: "Stesen 2: Resolution Explorer",
+    title: "Stesen 2: Resolution Explorer (Simulator & Drag-Drop)",
     category: "Eksplorasi & Praktikal · Langkah 3 RPH",
-    type: "explorer",
+    type: "interactive",
+    interactiveKey: "resolution",
     url: "",
     summary:
-      "Perbandingan visual resolusi rendah vs tinggi (piksel & DPI) untuk membantu murid menyelesaikan kad situasi.",
+      "Uji tahap piksel dan DPI secara langsung pada kanvas serta padankan saiz cetakan 3R, 4R, 8R dan DPI.",
   },
   lab_format: {
-    title: "Stesen 3: Image Format Explorer (RAW, JPEG, TIFF, BMP)",
+    title: "Stesen 3: Image Format Explorer (Peti RAW · JPEG · TIFF · BMP)",
     category: "Eksplorasi & Praktikal · Langkah 3 RPH",
-    type: "explorer",
+    type: "interactive",
+    interactiveKey: "format",
     url: "",
     summary:
-      "Perbandingan kualiti, mampatan, dan saiz fail antara format imej RAW, JPEG, TIFF, dan BMP.",
+      "Seret kad misi klien ke dalam peti format RAW, JPEG, TIFF atau BMP yang betul.",
   },
   lab_keperluan: {
-    title: "Galeri Rujukan: Keperluan Fotografi",
-    category: "Eksplorasi & Praktikal",
-    type: "note",
+    title: "Galeri Rujukan: Padanan 7 Fungsi Khusus Fotografi",
+    category: "Eksplorasi & Praktikal · 4.1.1",
+    type: "interactive",
+    interactiveKey: "keperluan",
     url: "",
     summary:
-      "Sudut rujukan visual contoh fotografi grafik sebagai pelengkap meja Stesen 1 di Makmal Diraja.",
+      "Padankan kesemua 7 fungsi khusus imej fotografi dengan contoh karya grafik sebenar.",
   },
 };
 
