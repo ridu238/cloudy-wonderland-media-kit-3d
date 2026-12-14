@@ -5,19 +5,96 @@
 
 export const SLIDE_DECKS = {
   dskp_standard: {
-    deckTitle: "Standard Kandungan & Pembelajaran",
-    deckSubtitle: "DSKP Grafik Komunikasi / Fotografi & Imej Digital · Muka Surat 38 – 42",
+    deckTitle: "Standard Kandungan & Pembelajaran (4.1 – 4.3)",
+    deckSubtitle: "4.0 Reka Bentuk Grafik Digital · Muka Surat 36 – 42",
     slides: [
       {
         id: "dskp-cover",
-        badge: "Dokumen Standard Kurikulum · MS 38 – 42",
+        badge: "4.0 Reka Bentuk Grafik Digital · MS 36 – 42",
         layout: "cover",
-        title: "Manipulasi & Ilustrasi Imej Digital",
+        title: "Standard Kandungan & Pembelajaran",
         subtitle:
-          "Rujukan rasmi Standard Kandungan, Standard Pembelajaran, Catatan Aktiviti, dan Standard Prestasi bagi topik 4.2 dan 4.3.",
+          "Rujukan rasmi Standard Kandungan, Standard Pembelajaran, Catatan Aktiviti, dan Standard Prestasi bagi topik 4.1, 4.2, dan 4.3.",
         highlights: [
+          { tag: "4.1", label: "Fotografi Digital", meta: "Muka Surat 36 – 37 · 7 SP + TP 1–6" },
           { tag: "4.2", label: "Manipulasi Imej Digital", meta: "Muka Surat 38 – 40 · 9 SP + TP 1–6" },
           { tag: "4.3", label: "Ilustrasi Imej Digital", meta: "Muka Surat 41 – 42 · 10 SP + Jenis Karya" },
+        ],
+      },
+      {
+        id: "dskp-41-a",
+        badge: "4.1 Fotografi Digital · MS 36",
+        layout: "list",
+        title: "Standard Pembelajaran (4.1.1 – 4.1.4)",
+        lead: "Standard Kandungan: 4.1 Fotografi Digital — Murid boleh:",
+        items: [
+          { code: "4.1.1", text: "Menjelaskan keperluan fotografi dalam reka bentuk grafik." },
+          { code: "4.1.2", text: "Menerangkan fitur dan fungsi kamera digital." },
+          { code: "4.1.3", text: "Menetapkan resolusi dan format imej fotografi." },
+          {
+            code: "4.1.4",
+            text: "Menghasilkan imej fotografi dengan menetapkan: (i) Exposure triangle (ISO, Shutter Speed, Aperture), (ii) Pencahayaan, (iii) Medan fokus (Depth of field).",
+          },
+        ],
+      },
+      {
+        id: "dskp-41-b",
+        badge: "4.1 Fotografi Digital · MS 36",
+        layout: "list",
+        title: "Standard Pembelajaran (4.1.5 – 4.1.7)",
+        lead: "Komposisi, keperluan penyuntingan dan penghasilan karya fotografi:",
+        items: [
+          { code: "4.1.5", text: "Menilai penggunaan komposisi rule of thirds dalam imej fotografi." },
+          {
+            code: "4.1.6",
+            text: "Mempertimbangkan keperluan penyuntingan imej fotografi: (i) Saiz imej, (ii) Kecerahan, (iii) Warna.",
+          },
+          {
+            code: "4.1.7",
+            text: "Menghasilkan karya fotografi: (i) Editorial, (ii) Kreatif, (iii) Komersial.",
+          },
+        ],
+      },
+      {
+        id: "dskp-41-catatan",
+        badge: "4.1 Catatan, Tema Aktiviti & Nilai · MS 36",
+        layout: "columns",
+        title: "Cadangan Aktiviti & Nilai Murni (4.1)",
+        columns: [
+          {
+            heading: "Cadangan Aktiviti",
+            points: [
+              "Meneroka fitur dan fungsi kamera digital.",
+              "Menghasilkan portfolio atau e-portfolio karya fotografi mengikut genre dan membuat pembentangan karya.",
+            ],
+          },
+          {
+            heading: "Tema Aktiviti Luar Bilik Darjah",
+            points: [
+              "Mengaplikasikan asas fotografi & rule of thirds dengan tema: Potret, Makro, Silhuet (Silhouette), Alam (Nature), dan Binaan.",
+            ],
+          },
+          {
+            heading: "Cadangan Nilai Murni",
+            points: [
+              "Jujur, prihatin, bertanggungjawab, bekerjasama, cekap, bersyukur dan berdaya saing.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "dskp-41-tp",
+        badge: "4.1 Standard Prestasi · MS 37",
+        layout: "table",
+        title: "Standard Prestasi 4.1 (Tahap Penguasaan 1 – 6)",
+        columns: ["TP", "Tafsiran"],
+        rows: [
+          ["1", "Mengenal pasti fitur dan fungsi kamera digital."],
+          ["2", "Menerangkan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
+          ["3", "Menghasilkan imej fotografi dengan mengaplikasikan pengetahuan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field)."],
+          ["4", "Membuat analisis kesesuaian penggunaan exposure triangle (ISO, shutter speed, aperture), pencahayaan dan medan fokus (depth of field) dan komposisi rule of thirds dalam karya fotografi."],
+          ["5", "Menilai karya fotografi dengan membuat justifikasi keperluan penyuntingan imej fotografi dalam penghasilan karya fotografi secara rasional."],
+          ["6", "Membina portfolio atau e-portfolio karya fotografi editorial, kreatif dan komersial dengan menekankan aspek kandungan dan nilai estetika secara beretika, sistematik, bermakna dan kreatif."],
         ],
       },
       {

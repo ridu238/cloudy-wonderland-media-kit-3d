@@ -10,13 +10,13 @@
 export const RESOURCES = {
   // Babak 01 & 02 (Slaid Interaktif Dalam App — Tema Cloudy & Princess)
   dskp_standard: {
-    title: "Standard Kandungan & Pembelajaran (4.2 & 4.3)",
-    category: "Pengenalan Kit · Slaid Rasmi DSKP",
+    title: "Standard Kandungan & Pembelajaran (4.1 – 4.3)",
+    category: "4.0 Reka Bentuk Grafik Digital · Slaid Rasmi DSKP",
     type: "deck",
     deckKey: "dskp_standard",
     url: "",
     summary:
-      "4.2 Manipulasi Imej Digital (MS 38–40) dan 4.3 Ilustrasi Imej Digital (MS 41–42) lengkap dengan Standard Pembelajaran, Catatan, Nilai dan Standard Prestasi TP 1–6.",
+      "4.1 Fotografi Digital (MS 36–37), 4.2 Manipulasi Imej Digital (MS 38–40), dan 4.3 Ilustrasi Imej Digital (MS 41–42) lengkap dengan Standard Pembelajaran, Catatan, Nilai dan Standard Prestasi TP 1–6.",
   },
   panduan_pengguna: {
     title: "Royal Guidebook — Panduan Pengguna",
