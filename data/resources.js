@@ -122,38 +122,46 @@ export const RESOURCES = {
       "Pengenalan empat format imej utama dalam grafik digital: RAW, JPEG, TIFF, dan BMP.",
   },
 
-  // Babak 05: Royal Knowledge Library (Nota & Buku Teks)
+  // Babak 05: Royal Knowledge Library (Nota Infografik & Buku Teks)
   nota_keperluan: {
-    title: "Rak 1: Tujuh Keperluan Fotografi",
-    category: "Nota Pembelajaran",
-    type: "note",
+    title: "Rak 1: 4.1.1 Mengapa Fotografi Penting (7 Fungsi Khusus)",
+    category: "Nota Pembelajaran · Buku Teks m.s. 136",
+    type: "image",
+    imageSrc: "/notes/nota-4-1-1-keperluan.jpg",
+    noteGroup: ["nota_keperluan", "nota_fitur", "nota_resolusi", "nota_format"],
     url: "",
     summary:
-      "Nota lengkap 7 keperluan fotografi dalam reka bentuk grafik sebagai rujukan murid semasa dan selepas aktiviti Kotak Beracun.",
+      "Nota infografik 4.1.1: Maksud & penggunaan fotografi, peranan imej foto, serta tujuh fungsi khusus imej fotografi.",
   },
   nota_fitur: {
-    title: "Rak 2: Sembilan Fitur Kamera",
-    category: "Nota Pembelajaran",
-    type: "note",
+    title: "Rak 2: 4.1.2 Mengenali Kamera Digital & 9 Bahagiannya",
+    category: "Nota Pembelajaran · Buku Teks m.s. 137–139",
+    type: "image",
+    imageSrc: "/notes/nota-4-1-2-kamera.jpg",
+    noteGroup: ["nota_keperluan", "nota_fitur", "nota_resolusi", "nota_format"],
     url: "",
     summary:
-      "Nota bergambar 9 fitur dan fungsi kamera digital untuk ulang kaji dan panduan aktiviti padanan.",
+      "Nota infografik 4.1.2: Empat jenis kamera digital, sembilan fitur & fungsi kamera digital, serta contoh mod pada Dial Mode.",
   },
   nota_resolusi: {
-    title: "Rak 3: Empat Asas Resolusi",
-    category: "Nota Pembelajaran",
-    type: "note",
+    title: "Rak 3: 4.1.3 Asas Resolusi & Saiz Cetakan",
+    category: "Nota Pembelajaran · Buku Teks m.s. 140–141",
+    type: "image",
+    imageSrc: "/notes/nota-4-1-3-resolusi-format.jpg",
+    noteGroup: ["nota_keperluan", "nota_fitur", "nota_resolusi", "nota_format"],
     url: "",
     summary:
-      "Nota 4 asas resolusi imej meliputi dimensi piksel, DPI/PPI, ketajaman, dan saiz fail.",
+      "Nota infografik 4.1.3: Asas resolusi imej (Pixel, MP, PPI, DPI), contoh saiz cetakan 3R/4R/8R, serta pemilihan resolusi cetakan vs skrin.",
   },
   nota_format: {
-    title: "Rak 4: Empat Format Imej",
-    category: "Nota Pembelajaran",
-    type: "note",
+    title: "Rak 4: 4.1.3 Empat Format Fail Imej (RAW, JPEG, TIFF, BMP)",
+    category: "Nota Pembelajaran · Buku Teks m.s. 140–141",
+    type: "image",
+    imageSrc: "/notes/nota-4-1-3-resolusi-format.jpg",
+    noteGroup: ["nota_keperluan", "nota_fitur", "nota_resolusi", "nota_format"],
     url: "",
     summary:
-      "Jadual perbandingan ciri, kelebihan, dan kegunaan terbaik bagi format RAW, JPEG, TIFF, dan BMP.",
+      "Nota infografik 4.1.3: Perbandingan empat format fail imej utama — RAW, JPEG, TIFF, dan BMP mengikut tujuan kegunaan.",
   },
   buku_teks_pdf: {
     title: "Buku Teks Digital — Fotografi Digital",

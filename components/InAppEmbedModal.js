@@ -21,6 +21,7 @@ export default function InAppEmbedModal({
   const open = Boolean(resourceKey) || showJourneyMap;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
   const slideDeck = resource?.deckKey ? SLIDE_DECKS[resource.deckKey] : null;
+  const isImageOnly = resource?.type === "image" && Boolean(resource?.imageSrc);
   const isImageVideo = resource?.type === "image-video";
   const activityVideoEmbed = isImageVideo ? toEmbedUrl(resource.videoUrl) : "";
   const embedUrl = resource ? toEmbedUrl(resource.url) : "";
@@ -82,7 +83,7 @@ export default function InAppEmbedModal({
                 </h2>
               </div>
               <div className="royal-modal__controls">
-                {!showJourneyMap && (embedUrl || slideDeck || isImageVideo) && (
+                {!showJourneyMap && (embedUrl || slideDeck || isImageVideo || isImageOnly) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -123,6 +124,35 @@ export default function InAppEmbedModal({
               <div ref={frameWrapRef} className="royal-modal__body">
                 {slideDeck ? (
                   <RoyalSlideDeck deck={slideDeck} />
+                ) : isImageOnly ? (
+                  <div className="royal-imgvid">
+                    <div className="royal-imgvid__stage">
+                      <img
+                        src={resource.imageSrc}
+                        alt={resource.title}
+                        className="royal-imgvid__img"
+                      />
+                    </div>
+                    {Array.isArray(resource.noteGroup) && (
+                      <footer className="royal-imgvid__bar">
+                        <span className="royal-imgvid__note">{resource.category}</span>
+                        <div className="royal-obj-tabs" role="tablist" aria-label="Pilih Rak Nota">
+                          {resource.noteGroup.map((k, idx) => (
+                            <button
+                              key={k}
+                              type="button"
+                              role="tab"
+                              aria-selected={k === resourceKey}
+                              className={`royal-obj-tab${k === resourceKey ? " royal-obj-tab--active" : ""}`}
+                              onClick={() => onSwitchResource?.(k)}
+                            >
+                              Rak {idx + 1}
+                            </button>
+                          ))}
+                        </div>
+                      </footer>
+                    )}
+                  </div>
                 ) : isImageVideo ? (
                   <div className="royal-imgvid">
                     {showActivityVideo && activityVideoEmbed ? (
