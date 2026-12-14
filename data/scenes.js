@@ -692,7 +692,7 @@ export const SCENES = [
     subtitle: "Eksplorasi & Praktikal",
     badge: "09 · Royal Discovery Laboratory · Eksplorasi & Praktikal",
     engine: "lab",
-    mainImage: "/scenes/stesen/mainstesen.png",
+    mainImage: "/scenes/stesen/mainstesen.jpg",
     stations: [
       {
         id: "camera-explorer",
@@ -701,7 +701,7 @@ export const SCENES = [
         x: 54,
         y: 39,
         variant: "center",
-        image: "/scenes/stesen/stesen2.png",
+        image: "/scenes/stesen/stesen2.jpg",
         resourceKey: "lab_camera",
         description:
           "Terokai sembilan bahagian dan fitur kamera digital di meja komponen kamera.",
@@ -716,7 +716,7 @@ export const SCENES = [
         x: 85,
         y: 48,
         variant: "left",
-        image: "/scenes/stesen/stesen3.png",
+        image: "/scenes/stesen/stesen3.jpg",
         resourceKey: "lab_resolution",
         description:
           "Bandingkan asas resolusi imej serta ciri format fail RAW, JPEG, TIFF, dan BMP.",
@@ -732,7 +732,7 @@ export const SCENES = [
         x: 15,
         y: 46,
         variant: "right",
-        image: "/scenes/stesen/stesen1.png",
+        image: "/scenes/stesen/stesen1.jpg",
         resourceKey: "lab_keperluan",
         description:
           "Lihat contoh koleksi fotografi grafik bagi mengukuhkan pemahaman tujuh keperluan fotografi.",

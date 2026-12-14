@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 const BUTTON_IMG = {
   center: "/ui/button-center.png?v=2",
   left: "/ui/button-left.png?v=2",
@@ -32,7 +34,35 @@ function computeVisibility(progress, enterAt = 0, fullAt = 0.1, exitAt = null) {
   return clamp01(alpha);
 }
 
-export default function HotspotStage({ stageBox, hotspots = [], progress = 0, onAction }) {
+export default function HotspotStage({ stageBox, hotspots = [], progressMV, onAction }) {
+  const itemRefs = useRef([]);
+
+  useEffect(() => {
+    const applyProgress = (p) => {
+      hotspots.forEach((spot, idx) => {
+        const el = itemRefs.current[idx];
+        if (!el) return;
+
+        const opacity = computeVisibility(p, spot.enterAt, spot.fullAt, spot.exitAt);
+        const interactive = opacity >= 0.6 && Boolean(spot.action);
+        const scale = 0.88 + 0.12 * opacity;
+        const translateY = (1 - opacity) * 14;
+
+        el.style.opacity = opacity < 0.01 ? "0" : opacity.toFixed(3);
+        el.style.visibility = opacity < 0.01 ? "hidden" : "visible";
+        el.style.transform = `translate(-50%, -50%) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.pointerEvents = interactive ? "auto" : "none";
+        if (el.tagName === "BUTTON") {
+          el.tabIndex = interactive ? 0 : -1;
+        }
+      });
+    };
+
+    applyProgress(progressMV ? progressMV.get() : 0);
+    if (!progressMV) return undefined;
+    return progressMV.on("change", applyProgress);
+  }, [hotspots, progressMV]);
+
   if (!stageBox || stageBox.width <= 0 || stageBox.height <= 0) return null;
 
   return (
@@ -46,24 +76,22 @@ export default function HotspotStage({ stageBox, hotspots = [], progress = 0, on
       }}
       aria-live="polite"
     >
-      {hotspots.map((spot) => {
-        const opacity = computeVisibility(progress, spot.enterAt, spot.fullAt, spot.exitAt);
-        const interactive = opacity >= 0.6 && Boolean(spot.action);
-        const scale = 0.88 + 0.12 * opacity;
-        const translateY = (1 - opacity) * 14;
-
+      {hotspots.map((spot, idx) => {
         if (spot.kind === "board") {
           const imgSrc = BOARD_IMG[spot.variant] || BOARD_IMG.front;
           return (
             <div
               key={spot.id}
+              ref={(el) => {
+                itemRefs.current[idx] = el;
+              }}
               className={`cw-board cw-board--${spot.variant || "center"}`}
               style={{
                 left: `${spot.x}%`,
                 top: `${spot.y}%`,
-                opacity,
-                transform: `translate(-50%, -50%) translateY(${translateY}px) scale(${scale})`,
-                pointerEvents: interactive ? "auto" : "none",
+                opacity: 0,
+                visibility: "hidden",
+                pointerEvents: "none",
               }}
             >
               <img src={imgSrc} alt="" aria-hidden="true" className="cw-board__bg" draggable={false} />
@@ -80,6 +108,9 @@ export default function HotspotStage({ stageBox, hotspots = [], progress = 0, on
         return (
           <button
             key={spot.id}
+            ref={(el) => {
+              itemRefs.current[idx] = el;
+            }}
             type="button"
             className={`cw-hotspot-btn cw-hotspot-btn--${spot.variant || "center"}${
               spot.featured ? " cw-hotspot-btn--featured" : ""
@@ -87,12 +118,16 @@ export default function HotspotStage({ stageBox, hotspots = [], progress = 0, on
             style={{
               left: `${spot.x}%`,
               top: `${spot.y}%`,
-              opacity,
-              transform: `translate(-50%, -50%) translateY(${translateY}px) scale(${scale})`,
-              pointerEvents: interactive ? "auto" : "none",
+              opacity: 0,
+              visibility: "hidden",
+              pointerEvents: "none",
             }}
-            tabIndex={interactive ? 0 : -1}
-            onClick={() => interactive && onAction?.(spot.action, spot)}
+            tabIndex={-1}
+            onClick={(e) => {
+              if (e.currentTarget.style.pointerEvents === "auto") {
+                onAction?.(spot.action, spot);
+              }
+            }}
           >
             <img src={btnSrc} alt="" aria-hidden="true" className="cw-hotspot-btn__bg" draggable={false} />
             <span className="cw-hotspot-btn__text">

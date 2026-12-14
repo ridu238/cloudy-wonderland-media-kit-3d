@@ -35,7 +35,15 @@ export default function CloudyExperience() {
     }
   };
 
-  useEffect(() => () => clearPendingTimer(), []);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    return () => clearPendingTimer();
+  }, []);
 
   // Bunyi klik global untuk semua <button> di dalam web
   useEffect(() => {
@@ -118,7 +126,9 @@ export default function CloudyExperience() {
       const { autoPlay = false, stationId = null, openResourceKey = null } = options;
       clearPendingTimer();
 
-      if (targetId !== activeSceneId) {
+      const isSwitchingScene = targetId !== activeSceneId;
+
+      if (isSwitchingScene) {
         if (activeSceneId !== "royal-throne-room") {
           setPreviousSceneId(activeSceneId);
         }
@@ -133,14 +143,15 @@ export default function CloudyExperience() {
       setShowJourneyMap(false);
 
       if (autoPlay) {
-        pendingTimerRef.current = setTimeout(() => {
+        // Jika tukar babak, WorldScene baharu akan automatik jalankan Auto-Masuk dari 0%
+        if (!isSwitchingScene) {
           setAutoPlayNonce((n) => n + 1);
-          if (openResourceKey) {
-            pendingTimerRef.current = setTimeout(() => {
-              setModalResourceKey(openResourceKey);
-            }, 4350);
-          }
-        }, 120);
+        }
+        if (openResourceKey) {
+          pendingTimerRef.current = setTimeout(() => {
+            setModalResourceKey(openResourceKey);
+          }, 4550);
+        }
       } else if (openResourceKey) {
         setModalResourceKey(openResourceKey);
       } else {
