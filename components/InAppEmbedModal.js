@@ -11,6 +11,7 @@ export default function InAppEmbedModal({
   activeSceneId,
   onClose,
   onSelectScene,
+  onSwitchResource,
 }) {
   const frameWrapRef = useRef(null);
   const open = Boolean(resourceKey) || showJourneyMap;
@@ -132,13 +133,43 @@ export default function InAppEmbedModal({
                         draggable={false}
                       />
                       <div className="royal-modal__board-copy">
-                        <span className="royal-modal__tag">Paparan Dalam App · Tanpa Tab Baharu</span>
+                        <span className="royal-modal__tag">
+                          {resource?.type === "direct"
+                            ? `Menara ${resource.pillarNum || ""} · Objektif Pembelajaran`
+                            : "Paparan Dalam App · Tanpa Tab Baharu"}
+                        </span>
                         <h3>{resource?.title}</h3>
-                        {resource?.summary && <p>{resource.summary}</p>}
-                        <div className="royal-modal__hint">
-                          Pautan bahan belum dimasukkan. Tampal URL (YouTube, Google Slides, PDF Drive, Canva atau Kuiz) pada kekunci{" "}
-                          <code>{resourceKey}</code> dalam <code>data/resources.js</code>.
-                        </div>
+                        {resource?.type === "direct" ? (
+                          <>
+                            <div className="royal-obj-box">
+                              <p>{resource.summary}</p>
+                            </div>
+                            {Array.isArray(resource.pillarGroup) && (
+                              <div className="royal-obj-tabs" role="tablist" aria-label="Pilih Menara Objektif">
+                                {resource.pillarGroup.map((k, idx) => (
+                                  <button
+                                    key={k}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={k === resourceKey}
+                                    className={`royal-obj-tab${k === resourceKey ? " royal-obj-tab--active" : ""}`}
+                                    onClick={() => onSwitchResource?.(k)}
+                                  >
+                                    Menara {idx + 1}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            {resource?.summary && <p>{resource.summary}</p>}
+                            <div className="royal-modal__hint">
+                              Pautan bahan belum dimasukkan. Tampal URL (YouTube, Google Slides, PDF Drive, Canva atau Kuiz) pada kekunci{" "}
+                              <code>{resourceKey}</code> dalam <code>data/resources.js</code>.
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -26,46 +26,56 @@ export const RESOURCES = {
       "Panduan navigasi Cloudy Wonderland untuk guru dan murid: tatal (scroll) atau klik 'Auto-Masuk' untuk melihat animasi dunia, gunakan Royal Sidebar untuk melompat dunia, dan gunakan Bar RPH 1 untuk alur pengajaran 60 minit.",
   },
 
-  // Babak 03: Castle of Five Pillars (Objektif Pembelajaran)
+  // Babak 03: Castle of Five Pillars (Objektif Pembelajaran — Paparan Terus)
   obj_1: {
     title: "Menara 1: Menyenaraikan Keperluan Fotografi",
-    category: "Objektif Pembelajaran",
-    type: "note",
+    category: "Objektif Pembelajaran · Castle of Five Pillars",
+    type: "direct",
+    pillarNum: "01",
+    pillarGroup: ["obj_1", "obj_2", "obj_3", "obj_4", "obj_5"],
     url: "",
     summary:
-      "Murid dapat menyenaraikan tujuh keperluan utama fotografi dalam penghasilan karya reka bentuk grafik digital.",
+      "Menyenaraikan sekurang-kurangnya 3 daripada 7 keperluan khusus imej fotografi.",
   },
   obj_2: {
     title: "Menara 2: Menjelaskan Keperluan Fotografi",
-    category: "Objektif Pembelajaran",
-    type: "note",
+    category: "Objektif Pembelajaran · Castle of Five Pillars",
+    type: "direct",
+    pillarNum: "02",
+    pillarGroup: ["obj_1", "obj_2", "obj_3", "obj_4", "obj_5"],
     url: "",
     summary:
-      "Murid dapat menjelaskan peranan fotografi dalam menyampaikan mesej, menarik perhatian audiens, dan mengukuhkan identiti visual.",
+      "Menjelaskan sekurang-kurangnya 3 daripada 7 keperluan khusus imej fotografi.",
   },
   obj_3: {
     title: "Menara 3: Menerangkan Fitur Kamera",
-    category: "Objektif Pembelajaran",
-    type: "note",
+    category: "Objektif Pembelajaran · Castle of Five Pillars",
+    type: "direct",
+    pillarNum: "03",
+    pillarGroup: ["obj_1", "obj_2", "obj_3", "obj_4", "obj_5"],
     url: "",
     summary:
-      "Murid dapat mengenal pasti dan menerangkan sembilan fitur serta fungsi utama pada kamera digital.",
+      "Menerangkan sekurang-kurangnya 4 daripada 9 fitur dan fungsi kamera digital.",
   },
   obj_4: {
     title: "Menara 4: Menetapkan Asas Resolusi",
-    category: "Objektif Pembelajaran",
-    type: "note",
+    category: "Objektif Pembelajaran · Castle of Five Pillars",
+    type: "direct",
+    pillarNum: "04",
+    pillarGroup: ["obj_1", "obj_2", "obj_3", "obj_4", "obj_5"],
     url: "",
     summary:
-      "Murid dapat memilih dan menetapkan asas resolusi imej (piksel, DPI/PPI) yang bersesuaian mengikut tujuan paparan skrin atau cetakan.",
+      "Menetapkan 2 daripada 4 asas resolusi fotografi yang bersesuaian.",
   },
   obj_5: {
     title: "Menara 5: Menetapkan Format Imej",
-    category: "Objektif Pembelajaran",
-    type: "note",
+    category: "Objektif Pembelajaran · Castle of Five Pillars",
+    type: "direct",
+    pillarNum: "05",
+    pillarGroup: ["obj_1", "obj_2", "obj_3", "obj_4", "obj_5"],
     url: "",
     summary:
-      "Murid dapat membezakan dan menetapkan format fail imej yang tepat antara RAW, JPEG, TIFF, dan BMP mengikut situasi.",
+      "Menetapkan 1 daripada 4 format imej fotografi yang bersesuaian.",
   },
 
   // Babak 04: Royal Projection Hall (Pengenalan Dunia Fotografi)

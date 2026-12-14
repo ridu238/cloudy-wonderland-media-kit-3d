@@ -434,6 +434,7 @@ export default function CloudyExperience() {
           setActiveRphId(null);
           navigateToScene(id);
         }}
+        onSwitchResource={(key) => setModalResourceKey(key)}
       />
 
       {/* Audio Latar Global (Kekal main & loop merentasi semua halaman) */}

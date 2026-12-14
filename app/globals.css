@@ -1169,6 +1169,55 @@ button:disabled {
   font-size: 12px;
 }
 
+/* Direct Royal Objective Display (Castle of Five Pillars) */
+.royal-obj-box {
+  width: 100%;
+  max-width: 54ch;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(64, 43, 122, 0.48), rgba(11, 16, 38, 0.78));
+  border: 1px solid rgba(226, 190, 105, 0.48);
+  box-shadow: 0 8px 22px rgba(5, 8, 22, 0.45);
+}
+
+.royal-obj-box p {
+  font-size: clamp(14px, 1.55vw, 18px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cw-ivory);
+  margin: 0 auto;
+}
+
+.royal-obj-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.royal-obj-tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cw-muted);
+  background: rgba(11, 16, 38, 0.72);
+  border: 1px solid var(--cw-gold-soft);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.royal-obj-tab:hover {
+  color: var(--cw-ivory);
+  border-color: var(--cw-gold);
+}
+
+.royal-obj-tab--active {
+  color: var(--cw-night);
+  background: linear-gradient(135deg, #f5db94, var(--cw-gold));
+  border-color: #f5db94;
+}
+
 /* Journey Map Grid */
 .journey-grid {
   flex: 1;
