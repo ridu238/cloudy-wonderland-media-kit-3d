@@ -122,21 +122,45 @@ export default function WorldScene({
   useEffect(() => {
     let cancelled = false;
     const bitmaps = new Array(totalFrames).fill(null);
+
+    // Guna semula ImageBitmap pra-dekod dari RoyalPreloader (0ms lag untuk babak 01!)
+    let preloadedCount = 0;
+    if (
+      typeof window !== "undefined" &&
+      window.__CW_PRELOADED_SCENE__ &&
+      window.__CW_PRELOADED_SCENE__.sceneId === scene.id &&
+      Array.isArray(window.__CW_PRELOADED_SCENE__.bitmaps)
+    ) {
+      const pre = window.__CW_PRELOADED_SCENE__.bitmaps;
+      for (let i = 0; i < totalFrames && i < pre.length; i++) {
+        if (pre[i]) {
+          bitmaps[i] = pre[i];
+          preloadedCount += 1;
+        }
+      }
+      // Pindah milik kepada WorldScene supaya RAM dibersihkan bila keluar babak
+      window.__CW_PRELOADED_SCENE__ = null;
+    }
+
     bitmapsRef.current = bitmaps;
     drawnIdxRef.current = -1;
     lastPctRef.current = -1;
-    setLoadedRatio(0);
+    setLoadedRatio(preloadedCount / totalFrames);
 
-    const order = buildPriorityOrder(totalFrames);
+    if (bitmaps[0]) {
+      drawFrame(0);
+    }
+
+    const order = buildPriorityOrder(totalFrames).filter((idx) => !bitmaps[idx]);
     let cursor = 0;
-    let doneCount = 0;
+    let doneCount = preloadedCount;
     const CONCURRENCY = 6;
 
     const loadOne = async (idx) => {
       if (cancelled) return;
       const url = frameUrl(scene.folder, startFrame + idx);
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: "force-cache" });
         if (!res.ok || cancelled) return;
         const blob = await res.blob();
         if (cancelled) return;
@@ -179,8 +203,10 @@ export default function WorldScene({
       }
     };
 
-    for (let w = 0; w < CONCURRENCY; w++) {
-      worker();
+    if (order.length > 0) {
+      for (let w = 0; w < CONCURRENCY; w++) {
+        worker();
+      }
     }
 
     return () => {

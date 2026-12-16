@@ -19,7 +19,7 @@ const DPI_PRESETS = [
   { label: "Cetakan Tajam (300–4800 DPI)", blocks: 640, dpiText: "300 – 4800 DPI", useCase: "Tajam untuk buku, majalah & poster cetakan (TIFF/RAW)" },
 ];
 
-export default function ResolutionExplorerGame() {
+export default function ResolutionExplorerGame({ onComplete }) {
   const [tab, setTab] = useState("sim"); // "sim" | "game"
   const [presetIdx, setPresetIdx] = useState(1);
   const [showGrid, setShowGrid] = useState(true);
@@ -102,9 +102,13 @@ export default function ResolutionExplorerGame() {
     if (!cardId || placed[zone.id]) return;
     if (zone.acceptId === cardId) {
       const card = RESOLUTION_CARDS.find((c) => c.id === cardId);
-      setPlaced((prev) => ({ ...prev, [zone.id]: cardId }));
+      const nextPlaced = { ...placed, [zone.id]: cardId };
+      setPlaced(nextPlaced);
       setPickedCardId(null);
       setFeedback({ ok: true, msg: `Tepat! ${card.label} dipadankan ke ${zone.title} (${zone.spec}).` });
+      if (Object.keys(nextPlaced).length === RESOLUTION_ZONES.length) {
+        onComplete?.();
+      }
     } else {
       const card = RESOLUTION_CARDS.find((c) => c.id === cardId);
       setFeedback({ ok: false, msg: `Belum tepat untuk ${zone.title}. Petunjuk: ${card?.hint}` });

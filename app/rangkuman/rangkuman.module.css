@@ -1,0 +1,284 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(91, 63, 163, 0.42), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 90% 25%, rgba(226, 190, 105, 0.12), transparent 60%),
+    linear-gradient(180deg, #0b1026 0%, #111838 55%, #0b1026 100%);
+  color: var(--cw-ivory, #f8f0dc);
+  padding: 28px 20px 80px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.85);
+  border: 1px solid rgba(226, 190, 105, 0.42);
+  color: #f8f0dc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.backLink:hover {
+  transform: translateY(-1px);
+  border-color: #e2be69;
+  box-shadow: 0 6px 20px rgba(226, 190, 105, 0.22);
+}
+
+.pillTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(58, 38, 112, 0.55);
+  border: 1px solid rgba(226, 190, 105, 0.4);
+  color: #f3d98b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Header */
+.heroHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f8f0dc;
+  text-shadow: 0 4px 24px rgba(226, 190, 105, 0.25);
+}
+
+.subtitle {
+  max-width: 720px;
+  color: rgba(248, 240, 220, 0.78);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Card surface */
+.card {
+  background: rgba(16, 23, 54, 0.78);
+  border: 1px solid rgba(226, 190, 105, 0.34);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 18px 48px rgba(4, 7, 20, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 1.3rem;
+  color: #f3d98b;
+}
+
+.sectionMeta {
+  font-size: 0.86rem;
+  color: rgba(248, 240, 220, 0.7);
+}
+
+/* Video Player */
+.videoShell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #060916;
+  border: 2px solid rgba(226, 190, 105, 0.5);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #060916;
+}
+
+/* Chapter Jump Bar */
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.chapterBtn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(11, 16, 38, 0.72);
+  border: 1px solid rgba(226, 190, 105, 0.25);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chapterBtn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 190, 105, 0.75);
+  background: rgba(58, 38, 112, 0.42);
+}
+
+.chapterBtnActive {
+  border-color: #e2be69;
+  background: linear-gradient(135deg, rgba(58, 38, 112, 0.7), rgba(22, 29, 66, 0.9));
+  box-shadow: 0 0 20px rgba(226, 190, 105, 0.22);
+}
+
+.chapterTime {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2be69;
+  letter-spacing: 0.05em;
+}
+
+.chapterName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8f0dc;
+}
+
+.chapterDesc {
+  font-size: 0.82rem;
+  color: rgba(248, 240, 220, 0.72);
+  line-height: 1.4;
+}
+
+/* Scene Chips */
+.sceneListTitle {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(248, 240, 220, 0.72);
+  letter-spacing: 0.03em;
+}
+
+.sceneChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sceneChip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(11, 16, 38, 0.75);
+  border: 1px solid rgba(226, 190, 105, 0.26);
+  color: rgba(248, 240, 220, 0.88);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sceneChip:hover {
+  background: rgba(58, 38, 112, 0.55);
+  border-color: #e2be69;
+}
+
+.sceneChipActive {
+  background: #e2be69;
+  color: #0b1026;
+  border-color: #e2be69;
+}
+
+/* Textbook Section */
+.textbookActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e2be69, #c89b3c);
+  color: #0b1026;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(226, 190, 105, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(226, 190, 105, 0.45);
+}
+
+.scribdWrap {
+  width: 100%;
+  height: 620px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 190, 105, 0.35);
+  background: #0d132c;
+}
+
+.scribdFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.textbookNote {
+  margin-top: 12px;
+  font-size: 0.84rem;
+  color: rgba(248, 240, 220, 0.68);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+  .scribdWrap {
+    height: 460px;
+  }
+}

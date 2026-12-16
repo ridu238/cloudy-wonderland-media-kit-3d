@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { RESOURCES, toEmbedUrl } from "../data/resources";
 import { MAIN_WORLDS } from "../data/scenes";
 import { SLIDE_DECKS } from "../data/slideDecks";
+import { TASKS, TASK_BY_RESOURCE } from "../data/tasks";
 import RoyalSlideDeck from "./RoyalSlideDeck";
 import Camera3DGame from "./activities/Camera3DGame";
 import ResolutionExplorerGame from "./activities/ResolutionExplorerGame";
@@ -16,7 +17,13 @@ import ExitTicketAnalyzer from "./activities/ExitTicketAnalyzer";
 export default function InAppEmbedModal({
   resourceKey,
   showJourneyMap = false,
+  showTaskList = false,
   activeSceneId,
+  completedTaskIds = [],
+  onCompleteTask,
+  onToggleTask,
+  onResetTasks,
+  onOpenTask,
   onClose,
   onSelectScene,
   onSwitchResource,
@@ -24,8 +31,12 @@ export default function InAppEmbedModal({
   const frameWrapRef = useRef(null);
   const [showActivityVideo, setShowActivityVideo] = useState(false);
 
-  const open = Boolean(resourceKey) || showJourneyMap;
+  const open = Boolean(resourceKey) || showJourneyMap || showTaskList;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
+  const currentTask = resourceKey ? TASK_BY_RESOURCE[resourceKey] || null : null;
+  const isCurrentTaskDone = Boolean(currentTask && completedTaskIds.includes(currentTask.id));
+  const completedSet = new Set(completedTaskIds);
+  const taskGroups = Array.from(new Set(TASKS.map((t) => t.group)));
   const slideDeck = resource?.deckKey ? SLIDE_DECKS[resource.deckKey] : null;
   const isInteractive = resource?.type === "interactive" && Boolean(resource?.interactiveKey);
   const isImageOnly = resource?.type === "image" && Boolean(resource?.imageSrc);
@@ -74,7 +85,13 @@ export default function InAppEmbedModal({
             className="royal-modal"
             role="dialog"
             aria-modal="true"
-            aria-label={showJourneyMap ? "Peta Perjalanan 9 Dunia" : resource?.title || "Paparan Bahan"}
+            aria-label={
+              showTaskList
+                ? "Senarai Tugasan & Kemajuan"
+                : showJourneyMap
+                  ? "Peta Perjalanan 9 Dunia"
+                  : resource?.title || "Paparan Bahan"
+            }
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -83,14 +100,50 @@ export default function InAppEmbedModal({
             <header className="royal-modal__head">
               <div>
                 <span className="royal-modal__cat">
-                  {showJourneyMap ? "Peta Dunia · Cloudy Wonderland" : resource?.category || "Bahan Pengajaran"}
+                  {showTaskList
+                    ? `Kemajuan Tugasan · ${completedTaskIds.length}/${TASKS.length} Selesai`
+                    : showJourneyMap
+                      ? "Peta Dunia · Cloudy Wonderland"
+                      : resource?.category || "Bahan Pengajaran"}
                 </span>
                 <h2 className="royal-modal__title">
-                  {showJourneyMap ? "Journey Map — 9 Dunia Fotografi Digital" : resource?.title || resourceKey}
+                  {showTaskList
+                    ? "Senarai Tugasan — 12 Aktiviti & Penilaian"
+                    : showJourneyMap
+                      ? "Journey Map — 9 Dunia Fotografi Digital"
+                      : resource?.title || resourceKey}
                 </h2>
               </div>
               <div className="royal-modal__controls">
-                {!showJourneyMap && (embedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
+                {showTaskList && completedTaskIds.length > 0 && (
+                  <button
+                    type="button"
+                    className="hud-pill"
+                    onClick={onResetTasks}
+                    title="Set semula semua status tugasan ke 0%"
+                  >
+                    Reset Kemajuan
+                  </button>
+                )}
+                {!showJourneyMap && !showTaskList && currentTask && (
+                  currentTask.manualConfirm ? (
+                    <button
+                      type="button"
+                      className={`hud-pill ${isCurrentTaskDone ? "hud-pill--done" : "hud-pill--confirm"}`}
+                      onClick={() => onToggleTask?.(currentTask.id)}
+                      title={
+                        isCurrentTaskDone
+                          ? "Tugasan ini telah ditanda selesai (klik untuk batal)"
+                          : "Klik untuk tanda tugasan ini sebagai selesai"
+                      }
+                    >
+                      {isCurrentTaskDone ? "✓ Tugasan Selesai" : "Tanda Selesai ✓"}
+                    </button>
+                  ) : isCurrentTaskDone ? (
+                    <span className="hud-pill hud-pill--done">✓ Tugasan Selesai</span>
+                  ) : null
+                )}
+                {!showJourneyMap && !showTaskList && (embedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -106,7 +159,59 @@ export default function InAppEmbedModal({
               </div>
             </header>
 
-            {showJourneyMap ? (
+            {showTaskList ? (
+              <div className="task-list">
+                <div className="task-list__summary">
+                  <div>
+                    <strong>
+                      {completedTaskIds.length} daripada {TASKS.length} tugasan telah diselesaikan (
+                      {Math.round((completedTaskIds.length / TASKS.length) * 100)}%)
+                    </strong>
+                    <span>
+                      Permainan interaktif &amp; Exit Ticket ditanda automatik apabila selesai. Kuiz Gimkit boleh ditanda selesai selepas dijawab.
+                    </span>
+                  </div>
+                </div>
+
+                {taskGroups.map((group) => {
+                  const groupTasks = TASKS.filter((t) => t.group === group);
+                  const groupDone = groupTasks.filter((t) => completedSet.has(t.id)).length;
+                  return (
+                    <section key={group} className="task-group">
+                      <header className="task-group__head">
+                        <h3>{group}</h3>
+                        <span>
+                          {groupDone}/{groupTasks.length} selesai
+                        </span>
+                      </header>
+                      <div className="task-grid">
+                        {groupTasks.map((task) => {
+                          const done = completedSet.has(task.id);
+                          return (
+                            <button
+                              key={task.id}
+                              type="button"
+                              className={`task-card${done ? " task-card--done" : ""}`}
+                              onClick={() => onOpenTask?.(task)}
+                            >
+                              <div className="task-card__top">
+                                <span className={`task-badge${done ? " task-badge--done" : ""}`}>
+                                  {done ? "✓ Selesai" : "Belum Selesai"}
+                                </span>
+                                <span className="task-card__go">Buka →</span>
+                              </div>
+                              <strong>{task.title}</strong>
+                              <span className="task-card__sub">{task.subtitle}</span>
+                              <span className="task-card__hint">{task.hint}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : showJourneyMap ? (
               <div className="journey-grid">
                 {MAIN_WORLDS.map((w) => {
                   const active = w.id === activeSceneId;
@@ -133,13 +238,33 @@ export default function InAppEmbedModal({
                   <RoyalSlideDeck deck={slideDeck} />
                 ) : isInteractive ? (
                   <>
-                    {resource.interactiveKey === "camera3d" && <Camera3DGame initialMode="explore" />}
-                    {resource.interactiveKey === "padanan3d" && <Camera3DGame initialMode="match3d" />}
-                    {resource.interactiveKey === "resolution" && <ResolutionExplorerGame />}
-                    {resource.interactiveKey === "format" && <FormatExplorerGame />}
-                    {resource.interactiveKey === "casestudy" && <CaseStudyGame />}
-                    {resource.interactiveKey === "keperluan" && <KeperluanGame />}
-                    {resource.interactiveKey === "exit_ticket" && <ExitTicketAnalyzer />}
+                    {resource.interactiveKey === "camera3d" && (
+                      <Camera3DGame
+                        initialMode="explore"
+                        onComplete={() => onCompleteTask?.("aktiviti_padanan")}
+                      />
+                    )}
+                    {resource.interactiveKey === "padanan3d" && (
+                      <Camera3DGame
+                        initialMode="match3d"
+                        onComplete={() => onCompleteTask?.("aktiviti_padanan")}
+                      />
+                    )}
+                    {resource.interactiveKey === "resolution" && (
+                      <ResolutionExplorerGame onComplete={() => onCompleteTask?.("lab_resolution")} />
+                    )}
+                    {resource.interactiveKey === "format" && (
+                      <FormatExplorerGame onComplete={() => onCompleteTask?.("lab_format")} />
+                    )}
+                    {resource.interactiveKey === "casestudy" && (
+                      <CaseStudyGame onComplete={() => onCompleteTask?.("aktiviti_masalah")} />
+                    )}
+                    {resource.interactiveKey === "keperluan" && (
+                      <KeperluanGame onComplete={() => onCompleteTask?.("lab_keperluan")} />
+                    )}
+                    {resource.interactiveKey === "exit_ticket" && (
+                      <ExitTicketAnalyzer onComplete={() => onCompleteTask?.("exit_ticket")} />
+                    )}
                   </>
                 ) : isImageOnly ? (
                   <div className="royal-imgvid">
@@ -216,7 +341,10 @@ export default function InAppEmbedModal({
                           <button
                             type="button"
                             className="royal-action-btn royal-action-btn--gold"
-                            onClick={() => setShowActivityVideo(true)}
+                            onClick={() => {
+                              setShowActivityVideo(true);
+                              if (currentTask) onCompleteTask?.(currentTask.id);
+                            }}
                           >
                             {resource.videoBtnLabel || "▶ Mainkan Video YouTube"}
                           </button>

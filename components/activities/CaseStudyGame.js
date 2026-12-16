@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CASE_FORMAT_OPTIONS, CASE_RES_OPTIONS, CASE_STUDIES } from "../../data/interactiveData";
 
-export default function CaseStudyGame() {
+export default function CaseStudyGame({ onComplete }) {
   const [idx, setIdx] = useState(0);
   const [chosenRes, setChosenRes] = useState("");
   const [chosenFmt, setChosenFmt] = useState("");
@@ -46,6 +46,7 @@ export default function CaseStudyGame() {
   const nextCase = () => {
     if (idx + 1 >= CASE_STUDIES.length) {
       setDone(true);
+      onComplete?.();
     } else {
       setIdx((i) => i + 1);
       setChosenRes("");

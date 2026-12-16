@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FORMAT_CHESTS, FORMAT_MISSIONS } from "../../data/interactiveData";
 
-export default function FormatExplorerGame() {
+export default function FormatExplorerGame({ onComplete }) {
   const [missionIdx, setMissionIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [solved, setSolved] = useState(false);
@@ -33,6 +33,7 @@ export default function FormatExplorerGame() {
   const nextMission = () => {
     if (missionIdx + 1 >= FORMAT_MISSIONS.length) {
       setFinished(true);
+      onComplete?.();
     } else {
       setMissionIdx((i) => i + 1);
       setSolved(false);

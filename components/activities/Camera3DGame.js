@@ -65,7 +65,7 @@ function drawMonitorScreen(canvas, modeObj) {
   ctx.fillText(modeObj.ev, w - 92, h - 13);
 }
 
-export default function Camera3DGame({ initialMode = "explore" }) {
+export default function Camera3DGame({ initialMode = "explore", onComplete }) {
   const [mode, setMode] = useState(initialMode); // "explore" | "match3d"
   const [selectedPartId, setSelectedPartId] = useState("dial_mode");
   const [activeDialIdx, setActiveDialIdx] = useState(0);
@@ -349,8 +349,8 @@ export default function Camera3DGame({ initialMode = "explore" }) {
     ro.observe(container);
 
     const projVec = new THREE.Vector3();
-    const camDir = new THREE.Vector3();
-    const partDir = new THREE.Vector3();
+    const toCam = new THREE.Vector3();
+    const partNormal = new THREE.Vector3();
     let rafId = 0;
 
     const animate = () => {
@@ -366,27 +366,43 @@ export default function Camera3DGame({ initialMode = "explore" }) {
       controls.update();
       renderer.render(scene, camera);
 
-      // Project 9 3D pin positions to DOM buttons
+      // Project 9 3D pin positions to DOM buttons & hide back-facing/occluded pins
       const cw = container.clientWidth || 640;
       const ch = container.clientHeight || 420;
-      camera.getWorldDirection(camDir);
 
       for (const p of CAMERA_PARTS) {
         const el = pinRefs.current[p.id];
         if (!el) continue;
 
         projVec.set(p.pos[0], p.pos[1], p.pos[2]);
-        partDir.copy(projVec).sub(camera.position).normalize();
-        // Check if point is roughly on the camera-facing hemisphere
-        const facing = projVec.clone().normalize().dot(camera.position.clone().normalize());
+        toCam.copy(camera.position).sub(projVec).normalize();
+
+        if (Array.isArray(p.normal)) {
+          partNormal.set(p.normal[0], p.normal[1], p.normal[2]).normalize();
+        } else {
+          partNormal.copy(projVec).normalize();
+        }
+
+        const facing = partNormal.dot(toCam);
 
         projVec.project(camera);
+        const visible = facing >= 0.08 && projVec.z <= 1;
+
+        if (!visible) {
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
+          continue;
+        }
+
         const sx = (projVec.x * 0.5 + 0.5) * cw;
         const sy = (-projVec.y * 0.5 + 0.5) * ch;
 
         el.style.transform = `translate(-50%, -50%) translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
-        el.style.opacity = facing < -0.15 ? "0.42" : "1";
-        el.style.zIndex = facing < -0.15 ? "2" : "6";
+        el.style.opacity = "1";
+        el.style.visibility = "visible";
+        el.style.pointerEvents = "auto";
+        el.style.zIndex = "6";
       }
     };
 
@@ -428,10 +444,14 @@ export default function Camera3DGame({ initialMode = "explore" }) {
     if (!cardId || matchedIds.has(pinId)) return;
     if (cardId === pinId) {
       const part = CAMERA_PARTS.find((p) => p.id === pinId);
-      setMatchedIds((prev) => new Set([...prev, pinId]));
+      const nextMatched = new Set([...matchedIds, pinId]);
+      setMatchedIds(nextMatched);
       setPickedCardId(null);
       setFeedback({ ok: true, msg: `Tepat! #${part.num} ialah ${part.name} — ${part.shortDesc}` });
       if (part) focusView(part.focusCam);
+      if (nextMatched.size === CAMERA_PARTS.length) {
+        onComplete?.();
+      }
     } else {
       const targetPin = CAMERA_PARTS.find((p) => p.id === pinId);
       const cardPart = CAMERA_PARTS.find((p) => p.id === cardId);
@@ -485,6 +505,9 @@ export default function Camera3DGame({ initialMode = "explore" }) {
           <button type="button" className="igame__chip" onClick={() => focusView([0.2, 0.9, -4.6])}>
             Belakang
           </button>
+          <button type="button" className="igame__chip" onClick={() => focusView([-4.0, 0.5, -1.2])}>
+            Sisi
+          </button>
           <button type="button" className="igame__chip" onClick={() => focusView([-0.4, 4.6, 1.8])}>
             Atas
           </button>
@@ -504,7 +527,7 @@ export default function Camera3DGame({ initialMode = "explore" }) {
           <div ref={mountRef} className="cam3d-canvas-host" />
           <div className="cam3d-pins" aria-label="9 Pin Bahagian Kamera 3D">
             {CAMERA_PARTS.map((p) => {
-              const isMatched = matchedIds.has(p.id);
+              const isMatched = mode === "match3d" && matchedIds.has(p.id);
               const isSelected = mode === "explore" && selectedPartId === p.id;
               const isOver = dragOverPinId === p.id;
               return (

@@ -12,7 +12,7 @@ function shuffle(arr) {
   return copy;
 }
 
-export default function KeperluanGame() {
+export default function KeperluanGame({ onComplete }) {
   const [cards, setCards] = useState(() => shuffle(KEPERLUAN_PAIRS));
   const [matched, setMatched] = useState({}); // cueId -> cardId
   const [pickedId, setPickedId] = useState(null);
@@ -23,9 +23,13 @@ export default function KeperluanGame() {
     if (!cardId || matched[targetId]) return;
     if (cardId === targetId) {
       const item = KEPERLUAN_PAIRS.find((k) => k.id === targetId);
-      setMatched((prev) => ({ ...prev, [targetId]: cardId }));
+      const nextMatched = { ...matched, [targetId]: cardId };
+      setMatched(nextMatched);
       setPickedId(null);
       setFeedback({ ok: true, msg: `Tepat! "${item.fn}" sepadan dengan situasi tersebut.` });
+      if (Object.keys(nextMatched).length === KEPERLUAN_PAIRS.length) {
+        onComplete?.();
+      }
     } else {
       setFeedback({ ok: false, msg: "Belum sepadan. Cuba baca semula contoh situasi karya grafik itu." });
     }

@@ -1,19 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { MAIN_WORLDS, SCENES } from "../data/scenes";
+import { TASKS, TASK_PROGRESS_STORAGE_KEY } from "../data/tasks";
 import WorldScene from "./WorldScene";
 import DiscoveryLabScene from "./DiscoveryLabScene";
 import RoyalSidebar from "./RoyalSidebar";
 import RphClassBar from "./RphClassBar";
 import InAppEmbedModal from "./InAppEmbedModal";
+import RoyalPreloader from "./RoyalPreloader";
+import CloudyProgressBar from "./CloudyProgressBar";
 
 export default function CloudyExperience() {
+  const [appReady, setAppReady] = useState(false);
   const [activeSceneId, setActiveSceneId] = useState("royal-airship");
   const [previousSceneId, setPreviousSceneId] = useState("royal-airship");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [modalResourceKey, setModalResourceKey] = useState(null);
   const [showJourneyMap, setShowJourneyMap] = useState(false);
+  const [showTaskList, setShowTaskList] = useState(false);
+  const [completedTaskIds, setCompletedTaskIds] = useState([]);
   const [activeRphId, setActiveRphId] = useState(null);
   const [labStationId, setLabStationId] = useState(null);
   const [autoPlayNonce, setAutoPlayNonce] = useState(0);
@@ -45,6 +52,70 @@ export default function CloudyExperience() {
     }
     return () => clearPendingTimer();
   }, []);
+
+  // Muat & simpan kemajuan tugasan (localStorage)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(TASK_PROGRESS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const validIds = new Set(TASKS.map((t) => t.id));
+          setCompletedTaskIds(parsed.filter((id) => validIds.has(id)));
+        }
+      }
+    } catch {
+      // abaikan ralat storan
+    }
+  }, []);
+
+  const persistCompletedTasks = useCallback((nextIds) => {
+    setCompletedTaskIds(nextIds);
+    try {
+      localStorage.setItem(TASK_PROGRESS_STORAGE_KEY, JSON.stringify(nextIds));
+    } catch {
+      // abaikan ralat storan
+    }
+  }, []);
+
+  const markTaskComplete = useCallback(
+    (taskId) => {
+      if (!taskId) return;
+      setCompletedTaskIds((prev) => {
+        if (prev.includes(taskId)) return prev;
+        const next = [...prev, taskId];
+        try {
+          localStorage.setItem(TASK_PROGRESS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // abaikan ralat storan
+        }
+        return next;
+      });
+    },
+    []
+  );
+
+  const toggleTaskComplete = useCallback(
+    (taskId) => {
+      if (!taskId) return;
+      setCompletedTaskIds((prev) => {
+        const next = prev.includes(taskId)
+          ? prev.filter((id) => id !== taskId)
+          : [...prev, taskId];
+        try {
+          localStorage.setItem(TASK_PROGRESS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // abaikan ralat storan
+        }
+        return next;
+      });
+    },
+    []
+  );
+
+  const resetTaskProgress = useCallback(() => {
+    persistCompletedTasks([]);
+  }, [persistCompletedTasks]);
 
   // Bunyi klik global untuk semua <button> di dalam web
   useEffect(() => {
@@ -164,6 +235,7 @@ export default function CloudyExperience() {
 
       setLabStationId(stationId);
       setShowJourneyMap(false);
+      setShowTaskList(false);
 
       if (autoPlay) {
         // Jika tukar babak, WorldScene baharu akan automatik jalankan Auto-Masuk dari 0%
@@ -189,6 +261,7 @@ export default function CloudyExperience() {
       if (!action) return;
       if (action.type === "embed" && action.resourceKey) {
         setShowJourneyMap(false);
+        setShowTaskList(false);
         setModalResourceKey(action.resourceKey);
         return;
       }
@@ -229,9 +302,28 @@ export default function CloudyExperience() {
   };
 
   const progressPct = Math.round(sceneProgress * 100);
+  const totalTasks = TASKS.length;
+  const completedCount = completedTaskIds.length;
+  const taskPct = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
+  const taskLabel = `Tugasan · ${completedCount}/${totalTasks} Selesai`;
 
   return (
     <div className="cw-app">
+      {/* Skrin Memuatkan Penuh — tahan pengguna sehingga semua aset 9 dunia siap di-cache */}
+      <AnimatePresence>
+        {!appReady && (
+          <motion.div
+            key="royal-preloader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={{ position: "fixed", inset: 0, zIndex: 9999 }}
+          >
+            <RoyalPreloader onReady={() => setAppReady(true)} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Top Floating HUD */}
       <header className="cw-hud" role="banner">
         <div className="cw-hud__left">
@@ -255,6 +347,21 @@ export default function CloudyExperience() {
               <span>{activeScene.subtitle}</span>
             </div>
           </div>
+        </div>
+
+        {/* Bar Kemajuan Tugasan — dikira berdasarkan bilangan tugasan selesai */}
+        <div className="cw-hud__center">
+          <CloudyProgressBar
+            percent={taskPct}
+            label={taskLabel}
+            variant="hud"
+            title="Klik untuk lihat senarai 12 tugasan & status selesai"
+            onClick={() => {
+              setModalResourceKey(null);
+              setShowJourneyMap(false);
+              setShowTaskList(true);
+            }}
+          />
         </div>
 
         <div className="cw-hud__right">
@@ -371,15 +478,16 @@ export default function CloudyExperience() {
         </div>
       </header>
 
-      {/* Active World Stage */}
+      {/* Active World Stage (hanya mula selepas skrin memuatkan selesai) */}
       <main>
-        {activeScene.engine === "lab" ? (
+        {!appReady ? null : activeScene.engine === "lab" ? (
           <DiscoveryLabScene
             key={activeScene.id}
             scene={activeScene}
             initialStationId={labStationId}
             onOpenResource={(key) => {
               setShowJourneyMap(false);
+              setShowTaskList(false);
               setModalResourceKey(key);
             }}
           />
@@ -408,19 +516,13 @@ export default function CloudyExperience() {
           <WorldScene
             key={activeScene.id}
             scene={activeScene}
+            autoPlayOnMount={appReady}
             autoPlayNonce={autoPlayNonce}
             onProgressChange={setSceneProgress}
             onAction={handleHotspotAction}
           />
         )}
       </main>
-
-      {/* Scroll Progress Hairline for Sequence Scenes */}
-      {activeScene.engine === "sequence" && (
-        <div className="cw-progress-track" aria-hidden="true">
-          <div className="cw-progress-fill" style={{ width: `${progressPct}%` }} />
-        </div>
-      )}
 
       {/* Royal Sidebar (Menu 1–12) */}
       <RoyalSidebar
@@ -433,10 +535,12 @@ export default function CloudyExperience() {
         }}
         onOpenJourneyMap={() => {
           setModalResourceKey(null);
+          setShowTaskList(false);
           setShowJourneyMap(true);
         }}
         onOpenGuidebook={() => {
           setShowJourneyMap(false);
+          setShowTaskList(false);
           setModalResourceKey("panduan_pengguna");
         }}
       />
@@ -444,14 +548,28 @@ export default function CloudyExperience() {
       {/* Bar Pengajaran Kelas RPH 1 (60 Minit) */}
       <RphClassBar activeRphId={activeRphId} onSelectStep={handleSelectRphStep} />
 
-      {/* In-App Modal (Zero New Tab) + Journey Map */}
+      {/* In-App Modal (Zero New Tab) + Journey Map + Task Checklist */}
       <InAppEmbedModal
         resourceKey={modalResourceKey}
         showJourneyMap={showJourneyMap}
+        showTaskList={showTaskList}
         activeSceneId={activeSceneId}
+        completedTaskIds={completedTaskIds}
+        onCompleteTask={markTaskComplete}
+        onToggleTask={toggleTaskComplete}
+        onResetTasks={resetTaskProgress}
+        onOpenTask={(task) => {
+          setShowTaskList(false);
+          navigateToScene(task.sceneId, {
+            autoPlay: false,
+            stationId: task.stationId || null,
+            openResourceKey: task.resourceKey,
+          });
+        }}
         onClose={() => {
           setModalResourceKey(null);
           setShowJourneyMap(false);
+          setShowTaskList(false);
         }}
         onSelectScene={(id) => {
           setActiveRphId(null);

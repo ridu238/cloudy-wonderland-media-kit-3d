@@ -11,7 +11,7 @@ const LEVEL_META = {
   keliru: { label: "Masih Keliru", short: "Keliru", cls: "lvl-keliru" },
 };
 
-export default function ExitTicketAnalyzer() {
+export default function ExitTicketAnalyzer({ onComplete }) {
   const [tab, setTab] = useState("analysis"); // "analysis" | "submit"
   const [tickets, setTickets] = useState(INITIAL_EXIT_TICKETS);
   const [filterLevel, setFilterLevel] = useState("all");
@@ -117,6 +117,7 @@ export default function ExitTicketAnalyzer() {
     setName("");
     setNote("");
     setSubmitMsg(`Kad Exit Ticket "${cleanName}" berjaya dimasukkan ke dalam Peti Khas! Analisis guru telah dikemas kini.`);
+    onComplete?.();
   };
 
   const resetSimulation = () => {
