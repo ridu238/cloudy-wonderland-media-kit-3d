@@ -32,6 +32,7 @@ export default function InAppEmbedModal({
   const frameWrapRef = useRef(null);
   const [showActivityVideo, setShowActivityVideo] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const open = Boolean(resourceKey) || showJourneyMap || showTaskList;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
@@ -50,11 +51,22 @@ export default function InAppEmbedModal({
   const activeEmbedUrl = activeVideo ? toEmbedUrl(activeVideo.url) : "";
   const embedUrl = resource ? toEmbedUrl(resource.url) : "";
   const isLocalVideo = Boolean(embedUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedUrl));
+  const isExternalLaunch = Boolean(
+    embedUrl && (resource?.type === "quiz" || /gimkit\.com/i.test(embedUrl))
+  );
 
   useEffect(() => {
     setShowActivityVideo(false);
     setActiveVideoIndex(0);
+    setCopiedUrl(false);
   }, [resourceKey]);
+
+  const handleCopyUrl = () => {
+    if (!resource?.url) return;
+    navigator.clipboard?.writeText(resource.url);
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 2000);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -150,7 +162,18 @@ export default function InAppEmbedModal({
                     <span className="hud-pill hud-pill--done">✓ Tugasan Selesai</span>
                   ) : null
                 )}
-                {!showJourneyMap && !showTaskList && (embedUrl || activeEmbedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
+                {!showJourneyMap && !showTaskList && embedUrl && !isLocalVideo && !isExternalLaunch && !videoList && (
+                  <a
+                    href={resource?.url || embedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hud-pill"
+                    style={{ textDecoration: "none" }}
+                  >
+                    Buka Tab Baharu ↗
+                  </a>
+                )}
+                {!showJourneyMap && !showTaskList && !isExternalLaunch && (embedUrl || activeEmbedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -409,6 +432,37 @@ export default function InAppEmbedModal({
                         </a>
                       </div>
                     </footer>
+                  </div>
+                ) : isExternalLaunch ? (
+                  <div className="royal-launch">
+                    <div className="royal-launch__card">
+                      <span className="royal-launch__badge">{resource?.category}</span>
+                      <h3 className="royal-launch__title">{resource?.title}</h3>
+                      {resource?.summary && (
+                        <p className="royal-launch__summary">{resource.summary}</p>
+                      )}
+                      <p className="royal-launch__note">
+                        Gimkit mengehadkan paparan terus dalam iframe atas faktor keselamatan. Klik butang di bawah untuk melancarkan kuiz secara terus di tab baharu.
+                      </p>
+                      <div className="royal-launch__actions">
+                        <a
+                          href={resource.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="royal-action-btn royal-action-btn--gold"
+                          style={{ textDecoration: "none" }}
+                        >
+                          Buka Kuiz di Gimkit ↗
+                        </a>
+                        <button
+                          type="button"
+                          className="royal-action-btn"
+                          onClick={handleCopyUrl}
+                        >
+                          {copiedUrl ? "✓ Pautan Disalin" : "Salin Pautan"}
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 ) : embedUrl ? (
                   isLocalVideo ? (

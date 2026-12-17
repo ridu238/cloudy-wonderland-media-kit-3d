@@ -4021,3 +4021,78 @@ button:disabled {
   background: rgba(34, 46, 98, 0.95);
   border-color: #fde68a;
 }
+
+/* =========================================================
+   EXTERNAL QUIZ LAUNCH CARD (.royal-launch)
+   ========================================================= */
+.royal-launch {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(97, 72, 180, 0.28), transparent 60%),
+    #0e1330;
+}
+
+.royal-launch__card {
+  max-width: 560px;
+  width: 100%;
+  padding: 28px 26px;
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(155deg, rgba(35, 29, 76, 0.88), rgba(13, 18, 44, 0.96));
+  border: 1.5px solid var(--cw-gold-soft);
+  box-shadow: 0 20px 44px rgba(4, 7, 22, 0.65);
+}
+
+.royal-launch__badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fde68a;
+  background: rgba(245, 196, 81, 0.14);
+  border: 1px solid rgba(226, 190, 105, 0.45);
+}
+
+.royal-launch__title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--cw-ivory);
+  line-height: 1.25;
+}
+
+.royal-launch__summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cw-ivory);
+}
+
+.royal-launch__note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--cw-muted);
+  background: rgba(9, 13, 34, 0.65);
+  border: 1px dashed rgba(226, 190, 105, 0.3);
+}
+
+.royal-launch__actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
