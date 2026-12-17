@@ -220,31 +220,105 @@ export const RESOURCES = {
   // Babak 07: Royal Cinema Garden (Video & Bahan Pengajaran)
   vid_keperluan: {
     title: "Skrin 1: Video Keperluan Fotografi",
-    category: "Video Pengajaran",
+    category: "Video Pengajaran · 3 Video Pilihan",
     type: "video",
-    url: "",
+    url: "https://www.youtube.com/watch?v=pIYUkaoF_WE",
+    videos: [
+      {
+        title: "PSV Tingkatan 3 | Seni Foto (Kamera & Peranti Pengimejan)",
+        channel: "Cikgu Maddi Channel",
+        duration: "10:53",
+        url: "https://www.youtube.com/watch?v=pIYUkaoF_WE",
+      },
+      {
+        title: "ASAS FOTOGRAFI MPU24021",
+        channel: "Salman Fitri",
+        duration: "21:04",
+        url: "https://www.youtube.com/watch?v=qlFuAPKQpuA",
+      },
+      {
+        title: "Sukses SPM: Reka Bentuk Grafik Digital (Penghasilan Karya)",
+        channel: "DidikTV / ntv7malaysia",
+        duration: "49:53",
+        url: "https://www.youtube.com/watch?v=p3RUjSHHERY",
+      },
+    ],
     summary: "Tayangan video ringkas mengenai kepentingan fotografi dalam komunikasi visual.",
   },
   vid_kamera_ai: {
     title: "Skrin 2: Demonstrasi Kamera Digital (Video AI 9 Fitur)",
-    category: "Video Pengajaran · Langkah 2 RPH",
+    category: "Video Pengajaran · Langkah 2 RPH · 3 Video Pilihan",
     type: "video",
-    url: "",
+    url: "https://www.youtube.com/watch?v=Z5ahLkcFGk8",
+    videos: [
+      {
+        title: "Tutorial Cara Mudah Guna DSLR & Teknik Fotografi Mudah",
+        channel: "ALFA FOTO",
+        duration: "16:30",
+        url: "https://www.youtube.com/watch?v=Z5ahLkcFGk8",
+      },
+      {
+        title: "ISO, Shutter Speed & Aperture",
+        channel: "ML Studios",
+        duration: "3:35",
+        url: "https://www.youtube.com/watch?v=sCbwmygSx2w",
+      },
+      {
+        title: "Seni Foto: Kamera dan Peranti Pengimejan KSSM",
+        channel: "Cikgu Jue Channel",
+        duration: "14:48",
+        url: "https://www.youtube.com/watch?v=4Qm5lUAvEPY",
+      },
+    ],
     summary:
-      "Video demonstrasi AI yang menerangkan 9 fitur dan fungsi kamera digital sebelum aktiviti padanan berpasangan.",
+      "Video demonstrasi yang menerangkan fitur dan fungsi kamera digital sebelum aktiviti padanan berpasangan.",
   },
   vid_resolusi: {
     title: "Skrin 3: Penerangan Resolusi",
-    category: "Video Pengajaran",
+    category: "Video Pengajaran · 3 Video Pilihan",
     type: "video",
-    url: "",
+    url: "https://www.youtube.com/watch?v=c4jrmMQ6T-o",
+    videos: [
+      {
+        title: "Imej Digital: Resolusi",
+        channel: "Cikgu Deivany",
+        duration: "1:07",
+        url: "https://www.youtube.com/watch?v=c4jrmMQ6T-o",
+      },
+      {
+        title: "Amali Banding Kualiti Imej Berdasarkan Perbezaan Resolusi (T4 KSSM)",
+        channel: "Cikgu Saifulazizi",
+        duration: "5:32",
+        url: "https://www.youtube.com/watch?v=eqNsTH31K2w",
+      },
+      {
+        title: "Banding Kualiti & Saiz Imej (Resolusi & Kedalaman Warna)",
+        channel: "Penang Digital Movers",
+        duration: "9:57",
+        url: "https://www.youtube.com/watch?v=38VQwaZRe6E",
+      },
+    ],
     summary: "Video penerangan asas resolusi imej dan kesannya terhadap kualiti paparan serta cetakan.",
   },
   vid_format: {
     title: "Skrin 4: Penerangan Format Imej",
-    category: "Video Pengajaran",
+    category: "Video Pengajaran · 2 Video Pilihan",
     type: "video",
-    url: "",
+    url: "https://www.youtube.com/watch?v=tNC2AwA5n10",
+    videos: [
+      {
+        title: "Format Fail Imej Digital (5 Jenis Fail)",
+        channel: "Cikgu Teo",
+        duration: "6:33",
+        url: "https://www.youtube.com/watch?v=tNC2AwA5n10",
+      },
+      {
+        title: "Perbezaan antara PNG dan JPEG",
+        channel: "Fakhrusy Syakirin",
+        duration: "2:48",
+        url: "https://www.youtube.com/watch?v=D-vk-5ZEfJA",
+      },
+    ],
     summary: "Video penerangan perbezaan format fail imej RAW, JPEG, TIFF, dan BMP.",
   },
   vid_rumusan: {

@@ -31,6 +31,7 @@ export default function InAppEmbedModal({
 }) {
   const frameWrapRef = useRef(null);
   const [showActivityVideo, setShowActivityVideo] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
 
   const open = Boolean(resourceKey) || showJourneyMap || showTaskList;
   const resource = resourceKey ? RESOURCES[resourceKey] : null;
@@ -43,11 +44,16 @@ export default function InAppEmbedModal({
   const isImageOnly = resource?.type === "image" && Boolean(resource?.imageSrc);
   const isImageVideo = resource?.type === "image-video";
   const activityVideoEmbed = isImageVideo ? toEmbedUrl(resource.videoUrl) : "";
+  const videoList =
+    Array.isArray(resource?.videos) && resource.videos.length > 0 ? resource.videos : null;
+  const activeVideo = videoList ? videoList[activeVideoIndex] || videoList[0] : null;
+  const activeEmbedUrl = activeVideo ? toEmbedUrl(activeVideo.url) : "";
   const embedUrl = resource ? toEmbedUrl(resource.url) : "";
   const isLocalVideo = Boolean(embedUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedUrl));
 
   useEffect(() => {
     setShowActivityVideo(false);
+    setActiveVideoIndex(0);
   }, [resourceKey]);
 
   useEffect(() => {
@@ -144,7 +150,7 @@ export default function InAppEmbedModal({
                     <span className="hud-pill hud-pill--done">✓ Tugasan Selesai</span>
                   ) : null
                 )}
-                {!showJourneyMap && !showTaskList && (embedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
+                {!showJourneyMap && !showTaskList && (embedUrl || activeEmbedUrl || slideDeck || isInteractive || isImageVideo || isImageOnly) && (
                   <button type="button" className="hud-pill" onClick={handleFullscreen}>
                     Skrin Penuh
                   </button>
@@ -355,6 +361,54 @@ export default function InAppEmbedModal({
                         </footer>
                       </>
                     )}
+                  </div>
+                ) : videoList && activeVideo ? (
+                  <div className="royal-vidlist">
+                    <div className="royal-vidlist__player">
+                      <iframe
+                        key={activeEmbedUrl}
+                        className="royal-modal__iframe"
+                        src={activeEmbedUrl}
+                        title={activeVideo.title}
+                        allow="fullscreen; autoplay; clipboard-write; encrypted-media"
+                        allowFullScreen
+                      />
+                    </div>
+                    <footer className="royal-vidlist__bar">
+                      <div className="royal-vidlist__meta">
+                        <strong>{activeVideo.title}</strong>
+                        <span>
+                          {activeVideo.channel} · {activeVideo.duration}
+                        </span>
+                      </div>
+                      <div className="royal-vidlist__controls">
+                        <div className="royal-vidlist__tabs" role="tablist" aria-label="Pilih Video">
+                          {videoList.map((vid, idx) => (
+                            <button
+                              key={vid.url}
+                              type="button"
+                              role="tab"
+                              aria-selected={idx === activeVideoIndex}
+                              className={`royal-vidlist__tab${
+                                idx === activeVideoIndex ? " royal-vidlist__tab--active" : ""
+                              }`}
+                              onClick={() => setActiveVideoIndex(idx)}
+                            >
+                              <span>Video {idx + 1}</span>
+                              <small>{vid.duration}</small>
+                            </button>
+                          ))}
+                        </div>
+                        <a
+                          href={activeVideo.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="royal-vidlist__ext"
+                        >
+                          Buka di YouTube ↗
+                        </a>
+                      </div>
+                    </footer>
                   </div>
                 ) : embedUrl ? (
                   isLocalVideo ? (
