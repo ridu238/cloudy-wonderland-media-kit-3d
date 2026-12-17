@@ -80,7 +80,16 @@ export const RESOURCES = {
       "Menetapkan 1 daripada 4 format imej fotografi yang bersesuaian.",
   },
 
-  // Babak 04: Royal Projection Hall (Slaid Pengenalan Dunia Fotografi — 3 Slaid Setiap Skrin)
+  // Babak 04: Royal Projection Hall (Set Induksi & Slaid Pengenalan Dunia Fotografi)
+  set_induksi_banding: {
+    title: "Set Induksi: Banding 2 Imej Fotografi (Drag & Drop)",
+    category: "Set Induksi · Model 5E (Engage · 10 Minit)",
+    type: "interactive",
+    interactiveKey: "set_induksi",
+    url: "",
+    summary:
+      "Perbincangan kumpulan & seret kad kertas warna kelebihan dan kekurangan bagi gambar menggunakan konsep imej fotografi vs tidak menggunakan konsep imej fotografi.",
+  },
   proj_pengenalan: {
     title: "Skrin 1: 4.1.1 Pengenalan Fotografi Digital",
     category: "Slaid Pengenalan · 4.1.1 (m.s. 136)",

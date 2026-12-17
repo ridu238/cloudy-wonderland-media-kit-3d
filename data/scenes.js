@@ -283,6 +283,19 @@ export const SCENES = [
     },
     hotspots: [
       {
+        id: "proj-0",
+        label: "Set Induksi",
+        sublabel: "Banding 2 Gambar (Engage)",
+        x: 50,
+        y: 76,
+        kind: "button",
+        variant: "center",
+        enterAt: 0.70,
+        fullAt: 0.78,
+        exitAt: null,
+        action: { type: "embed", resourceKey: "set_induksi_banding" },
+      },
+      {
         id: "proj-1",
         label: "Skrin 1",
         sublabel: "Pengenalan Fotografi Digital",
@@ -818,8 +831,8 @@ export const RPH_STEPS = [
     duration: "10 min",
     timeRange: "2:00 – 2:10",
     sceneId: "royal-projection-hall",
-    resourceKey: "proj_pengenalan",
-    description: "Paparan 2 gambar (dengan vs tanpa fotografi) untuk perbincangan kumpulan.",
+    resourceKey: "set_induksi_banding",
+    description: "Banding 2 gambar (dengan vs tanpa konsep fotografi) — seret kelebihan & kekurangan.",
   },
   {
     id: "rph-2",

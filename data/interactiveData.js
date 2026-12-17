@@ -295,3 +295,103 @@ export const INITIAL_EXIT_TICKETS = [
   { id: "s9", name: "Puteri Nadia", group: "Kump. 1", level: "faham", topic: "4.1.3-fmt", note: "Permainan Peti Format bantu saya ingat JPEG untuk web dan TIFF untuk cetak." },
   { id: "s10", name: "Adam Firdaus", group: "Kump. 2", level: "keliru", topic: "4.1.3-res", note: "Masih kurang pasti bila patut pilih 300 DPI berbanding 72 DPI." },
 ];
+
+export const SET_INDUKSI_IMAGES = {
+  a: {
+    id: "a",
+    label: "Gambar A",
+    badge: "Menggunakan Konsep Imej Fotografi",
+    src: "/activities/set-induksi-dengan-fotografi.jpg",
+    alt: "Barista menuang latte art dengan komposisi dan pencahayaan fotografi profesional",
+  },
+  b: {
+    id: "b",
+    label: "Gambar B",
+    badge: "Tidak Menggunakan Konsep Imej Fotografi",
+    src: "/activities/set-induksi-tanpa-fotografi.jpg",
+    alt: "Barista menuang susu secara rawak dengan kilat flash keras dan latar dapur berserabut",
+  },
+};
+
+export const SET_INDUKSI_ZONES = [
+  { id: "a_pro", imageId: "a", kind: "pro", title: "Kelebihan Gambar A", capacity: 2 },
+  { id: "a_con", imageId: "a", kind: "con", title: "Kekurangan Gambar A", capacity: 2 },
+  { id: "b_pro", imageId: "b", kind: "pro", title: "Kelebihan Gambar B", capacity: 2 },
+  { id: "b_con", imageId: "b", kind: "con", title: "Kekurangan Gambar B", capacity: 2 },
+];
+
+export const SET_INDUKSI_CARDS = [
+  {
+    id: "si1",
+    text: "Komposisi & fokus subjek kemas — latar belakang kabur menonjolkan barista dan cawan kopi.",
+    targetZone: "a_pro",
+    groupLabel: "Kump. 1",
+    colorTheme: "yellow",
+  },
+  {
+    id: "si2",
+    text: "Pencahayaan lembut & tona hangat menjadikan imej lebih profesional dan sesuai untuk promosi grafik.",
+    targetZone: "a_pro",
+    groupLabel: "Kump. 2",
+    colorTheme: "blue",
+  },
+  {
+    id: "si3",
+    text: "Memerlukan masa perancangan, susunan ruang yang kemas serta sudut rakaman yang teliti.",
+    targetZone: "a_con",
+    groupLabel: "Kump. 3",
+    colorTheme: "green",
+  },
+  {
+    id: "si4",
+    text: "Perlu kemahiran kawalan kamera dan pencahayaan yang sesuai untuk menghasilkan kualiti konsisten.",
+    targetZone: "a_con",
+    groupLabel: "Kump. 4",
+    colorTheme: "pink",
+  },
+  {
+    id: "si5",
+    text: "Cepat dan mudah dirakam secara spontan tanpa memerlukan persediaan atau peralatan khas.",
+    targetZone: "b_pro",
+    groupLabel: "Kump. 1",
+    colorTheme: "yellow",
+  },
+  {
+    id: "si6",
+    text: "Memaparkan situasi kerja sebenar secara langsung tanpa susunan atau pengarahan subjek.",
+    targetZone: "b_pro",
+    groupLabel: "Kump. 2",
+    colorTheme: "blue",
+  },
+  {
+    id: "si7",
+    text: "Latar belakang dapur berserabut (tong sampah, wayar, kain lap) mengganggu tumpuan penonton.",
+    targetZone: "b_con",
+    groupLabel: "Kump. 3",
+    colorTheme: "green",
+  },
+  {
+    id: "si8",
+    text: "Cahaya flash terus terlalu keras dan bingkai memotong kepala subjek sehingga kelihatan kurang kemas.",
+    targetZone: "b_con",
+    groupLabel: "Kump. 4",
+    colorTheme: "pink",
+  },
+];
+
+export const SET_INDUKSI_SUMMARY = {
+  praise:
+    "Syabas kepada semua kumpulan atas sumbang saran dan kerjasama aktif mengenal pasti perbezaan kedua-dua imej!",
+  points: [
+    {
+      label: "Gambar A (Konsep Imej Fotografi)",
+      detail:
+        "Mengaplikasikan pencahayaan lembut, komposisi terancang, sudut paras mata serta kedalaman medan (bokeh) — terus membina suasana profesional, menyokong konsep reka bentuk grafik, dan menarik perhatian pembaca.",
+    },
+    {
+      label: "Gambar B (Tanpa Konsep Imej Fotografi)",
+      detail:
+        "Dirakam secara spontan menggunakan flash terus dari sudut atas tanpa mengawal latar belakang, menyebabkan gangguan visual (tong sampah, wayar) dan pembingkaian kepala subjek terpotong.",
+    },
+  ],
+};

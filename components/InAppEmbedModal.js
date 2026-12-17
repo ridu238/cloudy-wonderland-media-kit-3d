@@ -13,6 +13,7 @@ import FormatExplorerGame from "./activities/FormatExplorerGame";
 import CaseStudyGame from "./activities/CaseStudyGame";
 import KeperluanGame from "./activities/KeperluanGame";
 import ExitTicketAnalyzer from "./activities/ExitTicketAnalyzer";
+import SetInduksiGame from "./activities/SetInduksiGame";
 
 export default function InAppEmbedModal({
   resourceKey,
@@ -264,6 +265,9 @@ export default function InAppEmbedModal({
                     )}
                     {resource.interactiveKey === "exit_ticket" && (
                       <ExitTicketAnalyzer onComplete={() => onCompleteTask?.("exit_ticket")} />
+                    )}
+                    {resource.interactiveKey === "set_induksi" && (
+                      <SetInduksiGame onComplete={() => onCompleteTask?.("set_induksi_banding")} />
                     )}
                   </>
                 ) : isImageOnly ? (

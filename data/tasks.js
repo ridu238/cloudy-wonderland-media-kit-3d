@@ -6,6 +6,18 @@
 export const TASK_PROGRESS_STORAGE_KEY = "cw_completed_tasks_v1";
 
 export const TASKS = [
+  // Set Induksi (Royal Projection Hall)
+  {
+    id: "set_induksi_banding",
+    resourceKey: "set_induksi_banding",
+    title: "Set Induksi: Banding 2 Gambar",
+    subtitle: "Royal Projection Hall · Engage (10 Minit)",
+    group: "Set Induksi (Engage)",
+    sceneId: "royal-projection-hall",
+    manualConfirm: false,
+    hint: "Padankan 8 kad kelebihan & kekurangan 2 gambar",
+  },
+
   // Aktiviti Interaktif (Royal Workshop)
   {
     id: "aktiviti_kotak_beracun",
