@@ -302,7 +302,7 @@ export default function RoyalPreloader({ onReady }) {
         </h1>
 
         <p className="royal-preloader__subtitle">
-          Cloudy Wonderland · Pixel Playground (Fotografi Digital T4)
+          Cloudy Wonderland · Media Kit 3D (Fotografi Digital T4)
         </p>
 
         {/* Progress bar awan pastel */}

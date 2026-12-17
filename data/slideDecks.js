@@ -240,7 +240,7 @@ export const SLIDE_DECKS = {
 
   panduan_pengguna: {
     deckTitle: "Royal Guidebook — Panduan Pengguna",
-    deckSubtitle: "Manual Lengkap Navigasi & Pengajaran Cloudy Wonderland (Pixel Playground)",
+    deckSubtitle: "Manual Lengkap Navigasi & Pengajaran Cloudy Wonderland",
     slides: [
       {
         id: "guide-cover",

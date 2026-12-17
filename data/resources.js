@@ -1,5 +1,5 @@
 /**
- * Pusat Pautan Bahan Pengajaran — Cloudy Wonderland (Pixel Playground)
+ * Pusat Pautan Bahan Pengajaran — Cloudy Wonderland
  *
  * Cara guna:
  * Tampal pautan biasa (YouTube, Google Slides, Google Drive PDF, Google Docs, Canva, Wordwall, Quizizz)

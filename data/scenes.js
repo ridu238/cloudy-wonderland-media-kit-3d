@@ -21,7 +21,7 @@ export const SCENES = [
     scrollHeight: "400vh",
     hero: {
       eyebrow: "Cloudy Wonderland · Fotografi Digital Tingkatan 4",
-      title: "Pixel Playground",
+      title: "Cloudy Wonderland",
       subtitle: "Pengenalan Fotografi Digital merentasi sembilan dunia awan interaktif.",
       hint: "Tatal ke bawah atau klik Auto-Masuk untuk belayar ke Istana Awan",
       exitAt: 0.28,
@@ -29,7 +29,7 @@ export const SCENES = [
     hotspots: [
       {
         id: "airship-intro-board",
-        label: "Selamat Datang ke Pixel Playground",
+        label: "Selamat Datang ke Cloudy Wonderland",
         sublabel: "Pengenalan Fotografi Digital",
         body: "Kit media 3D ini membantu murid memahami keperluan fotografi, sembilan fitur kamera digital, asas resolusi, dan format imej dalam suasana penerokaan dunia awan.",
         x: 78,
@@ -779,8 +779,13 @@ export const SCENES = [
       {
         id: "dev-board-left",
         label: "Biodata Pembangun",
-        sublabel: "Media Kit 3D · Fotografi Digital",
-        body: "Dibangunkan khusus untuk menyokong pengajaran dan pembelajaran Fotografi Digital Tingkatan 4 secara visual, tersusun, dan mesra kelas.",
+        sublabel: "Media Kit 3D · Cloudy Wonderland",
+        details: [
+          { label: "Nama", value: "Mohamad Riduan Bin Anuar" },
+          { label: "Universiti", value: "Universiti Pendidikan Sultan Idris" },
+          { label: "Kursus", value: "Ijazah Sarjana Muda Pendidikan Teknologi Maklumat" },
+          { label: "Pensyarah Pembimbing", value: "Dr. Fatimah Sarah Binti Yaacob" },
+        ],
         x: 19,
         y: 50,
         kind: "board",
@@ -792,7 +797,7 @@ export const SCENES = [
       },
       {
         id: "dev-board-right",
-        label: "Tentang Pixel Playground",
+        label: "Tentang Cloudy Wonderland",
         sublabel: "Visi & Penghargaan",
         body: "Menggabungkan seni latar 3D Cloudy Wonderland bersama alur pengajaran 5E (RPH 60 minit) agar slaid, video, nota, dan aktiviti mudah dicapai dalam satu ruang.",
         x: 81,

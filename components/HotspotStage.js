@@ -98,7 +98,18 @@ export default function HotspotStage({ stageBox, hotspots = [], progressMV, onAc
               <div className="cw-board__content">
                 {spot.sublabel && <span className="cw-board__sub">{spot.sublabel}</span>}
                 <h3 className="cw-board__title">{spot.label}</h3>
-                {spot.body && <p className="cw-board__body">{spot.body}</p>}
+                {Array.isArray(spot.details) && spot.details.length > 0 ? (
+                  <dl className="cw-board__details">
+                    {spot.details.map((item) => (
+                      <div key={item.label} className="cw-board__detail-row">
+                        <dt>{item.label}</dt>
+                        <dd>{item.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  spot.body && <p className="cw-board__body">{spot.body}</p>
+                )}
               </div>
             </div>
           );

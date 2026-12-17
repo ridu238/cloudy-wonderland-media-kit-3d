@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Cloudy Wonderland — Pixel Playground (Fotografi Digital T4)",
+  title: "Cloudy Wonderland — Media Kit 3D (Fotografi Digital T4)",
   description:
     "Media Kit 3D interaktif Fotografi Digital Tingkatan 4 merentasi sembilan dunia Cloudy Wonderland.",
 };

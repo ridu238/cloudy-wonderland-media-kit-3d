@@ -473,6 +473,36 @@ button:disabled {
   color: var(--cw-muted);
 }
 
+.cw-board__details {
+  margin: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cw-board__detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cw-board__detail-row dt {
+  font-size: clamp(7.5px, 0.64vw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cw-gold);
+  line-height: 1.15;
+}
+
+.cw-board__detail-row dd {
+  margin: 0;
+  font-size: clamp(8.5px, 0.78vw, 11px);
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--cw-ivory);
+}
+
 /* ================================
    PLACEHOLDER SCENE (MENUNGGU FAIL BAHARU)
 ================================ */
