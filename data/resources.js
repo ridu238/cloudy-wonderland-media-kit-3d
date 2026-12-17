@@ -170,11 +170,11 @@ export const RESOURCES = {
   },
   buku_teks_pdf: {
     title: "Buku Teks Digital — Fotografi Digital",
-    category: "Buku Teks",
+    category: "Buku Teks · Scribd",
     type: "pdf",
-    url: "",
+    url: "https://www.scribd.com/embeds/570882715/content?start_page=1&view_mode=scroll",
     summary:
-      "Paparan terus Buku Teks Digital (PDF / Google Drive) tanpa meninggalkan babak semasa.",
+      "Paparan terus Buku Teks Digital (Reka Bentuk Grafik Digital Tingkatan 4 & 5) tanpa meninggalkan babak semasa.",
   },
 
   // Babak 06: Royal Workshop (Aktiviti Interaktif)
@@ -240,9 +240,9 @@ export const RESOURCES = {
   },
   vid_rumusan: {
     title: "Skrin 5: Video Rumusan Keseluruhan",
-    category: "Video Pengajaran",
+    category: "Video Pengajaran · 15 Babak (720p)",
     type: "video",
-    url: "",
+    url: "/videos/video-rangkuman-topik.mp4",
     summary: "Video rumusan keseluruhan topik Fotografi Digital Tingkatan 4.",
   },
 
